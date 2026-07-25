@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kuthodaw — highlight color sampler</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{--bg:#eae2d0;--panel:#ded2b8;--ink:#33302a;--dim:#7d7260;--accent:#993a28;--line:#c9bda0}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.6 Georgia,serif;padding:26px 30px}
+  h1{font-size:18px;margin-bottom:4px}
+  p.sub{color:var(--dim);font-size:13px;margin-bottom:18px}
+  p.sub a{color:var(--accent)}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .1s}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .card.sel{outline:3px solid var(--accent)}
+  .strip{position:relative;height:120px;background-image:url('page-0071.jpg');background-size:1364px auto;background-position:-210px -430px;background-repeat:no-repeat}
+  /* the "highlight" band mimics the viewer's ink-only tint: lighten blends onto dark strokes only */
+  .band{position:absolute;left:0;right:0;top:34px;height:36px;mix-blend-mode:lighten}
+  .band2{position:absolute;left:0;right:38%;top:70px;height:36px;mix-blend-mode:lighten;opacity:.55}
+  .meta{display:flex;justify-content:space-between;align-items:baseline;padding:8px 13px}
+  .nm{font-size:14px}
+  .hx{font-family:monospace;font-size:12px;color:var(--dim)}
+  #bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:10px 30px;display:flex;gap:16px;align-items:center;font-size:14px}
+  #bar b{color:var(--accent)}
+  #bar a{color:var(--accent)}
+  button{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 12px;cursor:pointer;font:inherit}
+</style>
+</head>
+<body>
+<h1>Highlight color sampler</h1>
+<p class="sub">Each card shows the live blend (mix-blend-mode: lighten) over the actual page-72 scan — the full band is the <em>active</em> highlight, the fainter band below is the <em>hover</em> tint. Click a card to apply it to the reader, then <a href="index.html">open the reader</a> — it reads your choice from localStorage. "Reset" returns to the theme default.</p>
+<div id="grid"></div>
+<div id="bar">
+  <span>selected: <b id="cur">—</b></span>
+  <button onclick="localStorage.removeItem('kuthodaw-hl');document.querySelectorAll('.card').forEach(c=>c.classList.remove('sel'));document.getElementById('cur').textContent='theme default'">reset</button>
+  <a href="index.html">→ open reader with this highlight</a>
+</div>
+<script>
+const COLORS=[
+ ["ink blue","#2f6fbf"],["deep cobalt","#1a4f9c"],["cerulean","#0b7fc4"],
+ ["teal","#00796b"],["viridian","#178f6b"],["cyan-slate","#0288a7"],
+ ["indigo","#5560c9"],["violet","#7b47b8"],["magenta","#a4308f"],
+ ["crimson (current default)","#c2185b"],["oxide red","#b3261e"],["burnt orange","#d85a22"],
+ ["amber","#e8930c"],["gold","#a67c00"],["olive","#6b8e23"],["forest","#2e7d32"],
+ ["slate","#546e7a"],["stone brown","#8d6e63"],["plum","#6d3d5d"],["ultramarine","#3b4fd8"]];
+const grid=document.getElementById('grid');
+const saved=localStorage.getItem('kuthodaw-hl');
+COLORS.forEach(([nm,hx])=>{
+  const c=document.createElement('div');
+  c.className='card'+(saved===hx?' sel':'');
+  c.innerHTML=`<div class="strip"><div class="band" style="background:${hx}"></div><div class="band2" style="background:${hx}"></div></div>
+   <div class="meta"><span class="nm">${nm}</span><span class="hx">${hx}</span></div>`;
+  c.onclick=()=>{
+    localStorage.setItem('kuthodaw-hl',hx);
+    document.querySelectorAll('.card').forEach(x=>x.classList.remove('sel'));
+    c.classList.add('sel');
+    document.getElementById('cur').textContent=nm+' '+hx;
+  };
+  grid.appendChild(c);
+});
+if(saved){const f=COLORS.find(c=>c[1]===saved);document.getElementById('cur').textContent=f?f[0]+' '+saved:saved;}
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kuthodaw line review — text ↔ stone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#f5f1e8; --panel:#ede7d8; --ink:#2b2620; --dim:#7a715f;
+    --accent:#a06a10; --line:#d8d0bd; --ok:#4a7a3a; --off:#b8860b;
+    --div:#a03a2a; --ill:#666; --badge:#fff8ea;
+  }
+  html.dark{
+    --bg:#141210; --panel:#1e1b17; --ink:#e8e2d6; --dim:#9a917f;
+    --accent:#d4a24e; --line:#332e27; --ok:#7fb069; --off:#d4a24e;
+    --div:#d06a5a; --ill:#888; --badge:#26221c;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);font:14px/1.5 "Iowan Old Style",Georgia,serif}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+    padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:15px;font-weight:600}
+  header .sub{color:var(--dim);font-size:12px}
+  button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;
+    padding:3px 10px;cursor:pointer;font-size:13px;font-family:inherit}
+  button:hover{border-color:var(--accent)}
+  button.on{border-color:var(--accent);color:var(--accent)}
+  .spacer{margin-left:auto}
+  #progress{font-size:12px;color:var(--dim)}
+  #rows{max-width:1600px;margin:0 auto;padding:10px 16px 60vh}
+  .row{display:grid;grid-template-columns:minmax(320px,5fr) minmax(400px,7fr);gap:14px;
+    border-bottom:1px solid var(--line);padding:10px 0;scroll-margin-top:64px}
+  .row.current{background:color-mix(in srgb,var(--accent) 7%,transparent);outline:1px solid var(--accent);border-radius:6px}
+  .txt .head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+  .lno{font-weight:700;color:var(--accent);font-size:15px}
+  .stone{font-size:11px;color:var(--dim)}
+  .badge{display:inline-block;background:var(--badge);border:1px solid var(--accent);color:var(--accent);
+    border-radius:5px;padding:1px 7px;font-size:11px;margin:2px 4px 2px 0}
+  .badge.mis{border-color:var(--div);color:var(--div);font-weight:600}
+  .my{font-family:"Noto Sans Myanmar","Myanmar MN","Padauk",sans-serif;font-size:17px;line-height:1.9;
+    word-break:break-all;margin:2px 0 6px}
+  .my.missing{color:var(--dim);font-style:italic;font-family:inherit;font-size:13px}
+  .sent{font-size:12px;color:var(--dim);margin:1px 0}
+  .sent b{color:var(--ink);font-weight:600}
+  .cert{font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-right:4px}
+  .imgcell{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .seg{background-repeat:no-repeat;border:1px solid var(--line);border-radius:4px;width:100%;overflow:hidden}
+  html.dark .seg{filter:invert(1) hue-rotate(180deg) brightness(.9)}
+  .verdict{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+  .verdict button{font-size:12px;padding:2px 9px}
+  .verdict button.v-ok.sel{border-color:var(--ok);color:var(--ok);font-weight:700}
+  .verdict button.v-off.sel{border-color:var(--off);color:var(--off);font-weight:700}
+  .verdict button.v-div.sel{border-color:var(--div);color:var(--div);font-weight:700}
+  .verdict button.v-ill.sel{border-color:var(--ill);color:var(--ill);font-weight:700}
+  .verdict input[type=text]{background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    border-radius:5px;padding:2px 8px;font:12px inherit;flex:1;min-width:140px}
+  .verdict input.offn{width:52px;flex:none}
+  #help{font-size:11px;color:var(--dim);padding:4px 16px}
+  @media(max-width:900px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Line review</h1>
+  <span class="sub" id="pageinfo"></span>
+  <span id="tabs"></span>
+  <button id="dark">dark</button>
+  <button id="zoomin">+</button><button id="zoomout">−</button>
+  <span class="spacer"></span>
+  <span id="progress"></span>
+  <button id="export">export json</button>
+  <button id="copy">copy</button>
+  <label><button onclick="document.getElementById('imp').click()">import</button></label>
+  <input type="file" id="imp" accept=".json" style="display:none">
+</header>
+<div id="help">keys: j/k next-prev line · 1 match · 2 off-by (then +/− digits) · 3 divergent · 4 illegible · n focus note · Left column = canonical text (CS ed.) the current fit assigns to the line; gold badges = KPDL stone-line anchors (Fifth Council concordance), red badge = anchor disagrees with fit position. Right = the lithograph line (wrapped into segments), with a sliver of the neighbouring lines for context.</div>
+<div id="rows"></div>
+<script src="review-data.js"></script>
+<script>
+const $=q=>document.querySelector(q);
+let PAGE=localStorage.getItem('rv-page')||'0071';
+let SCALE=parseFloat(localStorage.getItem('rv-scale')||'0.62');
+let cur=0;
+const store={
+  key:(p,n)=>`rv-${p}-${n}`,
+  get(p,n){try{return JSON.parse(localStorage.getItem(this.key(p,n)))||{}}catch(e){return{}}},
+  set(p,n,v){localStorage.setItem(this.key(p,n),JSON.stringify(v));render.progress();}
+};
+if(localStorage.getItem('rv-dark')==='1')document.documentElement.classList.add('dark');
+
+function segs(line,D){
+  // wrap the line cutout into horizontal segments at SCALE, full column width
+  const cellW=Math.min(860,($('#rows').clientWidth||1200)*7/12-30);
+  const padY=Math.round(D.pad*0.35);
+  const y0=Math.max(0,line.y-padY), h=line.h+2*padY;
+  const dispH=Math.round(h*SCALE);
+  const natW=line.w+40;
+  const perSeg=Math.floor(cellW/SCALE);
+  const n=Math.max(1,Math.ceil(natW/perSeg));
+  const out=[];
+  for(let i=0;i<n;i++){
+    const sx=Math.max(0,line.x-20)+i*perSeg;
+    const sw=Math.min(perSeg,Math.max(0,line.x-20)+natW-sx);
+    out.push({sx,y0,sw,h,dispW:Math.round(sw*SCALE),dispH});
+  }
+  return out;
+}
+function segDiv(s,D){
+  const d=document.createElement('div');
+  d.className='seg';
+  d.style.width=s.dispW+'px'; d.style.height=s.dispH+'px';
+  d.style.backgroundImage=`url(${D.img})`;
+  d.style.backgroundSize=`${Math.round(D.imgw*SCALE)}px ${Math.round(D.imgh*SCALE)}px`;
+  d.style.backgroundPosition=`-${Math.round(s.sx*SCALE)}px -${Math.round(s.y0*SCALE)}px`;
+  return d;
+}
+const render={
+  page(){
+    const D=window.REVIEW[PAGE];
+    D.pad=D.lines.reduce((a,l)=>a+l.h,0)/D.lines.length;
+    $('#pageinfo').textContent=`p.${D.printed} · stone face ${D.face} · ${D.lines.length} lines`;
+    $('#tabs').innerHTML=Object.keys(window.REVIEW).map(p=>
+      `<button class="${p===PAGE?'on':''}" onclick="setPage('${p}')">p.${window.REVIEW[p].printed}</button>`).join(' ');
+    const rows=$('#rows'); rows.innerHTML='';
+    for(const line of D.lines){
+      const st=store.get(PAGE,line.n);
+      const row=document.createElement('div');
+      row.className='row'; row.id='L'+line.n;
+      const txt=document.createElement('div'); txt.className='txt';
+      let badges=line.anchors.map(a=>{
+        const mis=a.fit&&Math.abs((a.fit)-(a.stone))>0&&PAGE==='0071';
+        return `<span class="badge${mis?' mis':''}" title="KPDL concordance${a.prov?' (provisional ¶-match)':''}: CS p.${a.cs}">⚓ ${a.label} → stone ${a.face}/${a.stone}${a.fit?` (fit: L${a.fit})`:''}</span>`;
+      }).join('');
+      txt.innerHTML=`<div class="head"><span class="lno">L${String(line.n).padStart(2,'0')}</span>
+        <span class="stone">${line.my?line.my.length+' ch':''}</span></div>
+        ${badges?`<div>${badges}</div>`:''}
+        ${line.my?`<div class="my">${line.my}</div>`:`<div class="my missing">no text assigned (outside fitted span)</div>`}
+        ${line.sents.map(s=>`<div class="sent"><span class="cert">${s.cert||'·'}</span><b>§${s.pn||'—'}</b> ${s.ro.slice(0,110)}${s.ro.length>110?'…':''}</div>`).join('')}`;
+      const v=document.createElement('div'); v.className='verdict';
+      const mk=(cls,lab,val)=>{const b=document.createElement('button');b.className=cls+(st.v===val?' sel':'');
+        b.textContent=lab;b.onclick=()=>{const s=store.get(PAGE,line.n);s.v=s.v===val?null:val;store.set(PAGE,line.n,s);render.page();
+        document.getElementById('L'+line.n)?.scrollIntoView({block:'center'});setCur(line.n);};return b;};
+      v.append(mk('v-ok','✓ match','ok'),mk('v-off','~ off-by','off'),mk('v-div','✗ divergent','div'),mk('v-ill','? illegible','ill'));
+      const off=document.createElement('input');off.type='text';off.className='offn';off.placeholder='±n';off.value=st.off||'';
+      off.onchange=()=>{const s=store.get(PAGE,line.n);s.off=off.value;store.set(PAGE,line.n,s);};
+      const note=document.createElement('input');note.type='text';note.placeholder='note';note.value=st.note||'';
+      note.onchange=()=>{const s=store.get(PAGE,line.n);s.note=note.value;store.set(PAGE,line.n,s);};
+      v.append(off,note); txt.append(v);
+      const img=document.createElement('div'); img.className='imgcell';
+      for(const s of segs(line,D)) img.append(segDiv(s,D));
+      row.append(txt,img); rows.append(row);
+    }
+    render.progress();
+    setCur(cur||D.lines[0].n);
+  },
+  progress(){
+    const D=window.REVIEW[PAGE];
+    let done=0,agg={ok:0,off:0,div:0,ill:0};
+    for(const l of D.lines){const s=store.get(PAGE,l.n);if(s.v){done++;agg[s.v]=(agg[s.v]||0)+1;}}
+    $('#progress').textContent=`${done}/${D.lines.length} · ✓${agg.ok} ~${agg.off} ✗${agg.div} ?${agg.ill}`;
+  }
+};
+function setPage(p){PAGE=p;localStorage.setItem('rv-page',p);cur=0;render.page();window.scrollTo(0,0);}
+function setCur(n){cur=n;document.querySelectorAll('.row.current').forEach(r=>r.classList.remove('current'));
+  const r=document.getElementById('L'+n);if(r)r.classList.add('current');}
+function move(d){
+  const D=window.REVIEW[PAGE];const ns=D.lines.map(l=>l.n);
+  let i=ns.indexOf(cur)+d;i=Math.max(0,Math.min(ns.length-1,i));
+  setCur(ns[i]);document.getElementById('L'+ns[i])?.scrollIntoView({block:'center'});
+}
+function verdict(v){const s=store.get(PAGE,cur);s.v=s.v===v?null:v;store.set(PAGE,cur,s);
+  const y=window.scrollY;render.page();window.scrollTo(0,y);setCur(cur);}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='j')move(1); else if(e.key==='k')move(-1);
+  else if(e.key==='1')verdict('ok'); else if(e.key==='2')verdict('off');
+  else if(e.key==='3')verdict('div'); else if(e.key==='4')verdict('ill');
+  else if(e.key==='n'){e.preventDefault();document.querySelector('#L'+cur+' input[placeholder=note]')?.focus();}
+});
+$('#dark').onclick=()=>{const d=document.documentElement.classList.toggle('dark');
+  localStorage.setItem('rv-dark',d?'1':'0');};
+$('#zoomin').onclick=()=>{SCALE=Math.min(1.2,SCALE+0.08);localStorage.setItem('rv-scale',SCALE);render.page();};
+$('#zoomout').onclick=()=>{SCALE=Math.max(0.3,SCALE-0.08);localStorage.setItem('rv-scale',SCALE);render.page();};
+function exportData(){
+  const out={exported:new Date().toISOString(),pages:{}};
+  for(const p in window.REVIEW){out.pages[p]={};
+    for(const l of window.REVIEW[p].lines){const s=store.get(p,l.n);if(s.v||s.note||s.off)out.pages[p][l.n]=s;}}
+  return JSON.stringify(out,null,1);
+}
+$('#export').onclick=()=>{const b=new Blob([exportData()],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download=`kuthodaw-line-review-${new Date().toISOString().slice(0,10)}.json`;a.click();};
+$('#copy').onclick=()=>navigator.clipboard.writeText(exportData());
+$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const j=JSON.parse(r.result);
+    for(const p in j.pages)for(const n in j.pages[p])store.set(p,parseInt(n),j.pages[p][n]);
+    render.page();};r.readAsText(f);};
+render.page();
+</script>
+</body>
+</html>

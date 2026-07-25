@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuthodaw Vinaya Reader Prototype</title>
+  <style>
+    :root { --bg:#0d0e0e; --panel:#151716; --line:#353733; --ink:#f2eee5; --muted:#aca99f; --amber:#d9a441; --soft:#1e211f; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 Inter, ui-sans-serif, system-ui, sans-serif; }
+    .app { width:1536px; height:960px; overflow:hidden; border:1px solid #44463f; background:#101211; }
+    header { height:96px; border-bottom:1px solid var(--line); background:#121413; }
+    .top { height:58px; display:flex; align-items:center; gap:20px; padding:0 28px; }
+    .menu { font-size:24px; color:#ddd8ca; }
+    h1 { margin:0; font:28px Georgia, serif; letter-spacing:.2px; }
+    .tools { margin-left:auto; color:#d9d7cf; font-size:22px; letter-spacing:15px; }
+    .crumb { height:38px; display:flex; align-items:center; gap:11px; padding:0 98px; border-top:1px solid #222522; color:#c3c0b7; }
+    .crumb b, .dot { color:var(--amber); }
+    main { height:806px; display:grid; grid-template-columns:48% 27% 25%; padding:6px; gap:6px; }
+    .panel { min-width:0; border:1px solid var(--line); background:var(--panel); display:flex; flex-direction:column; }
+    .panel-title { height:52px; flex:none; display:flex; align-items:center; padding:0 24px; border-bottom:1px solid var(--line); font:20px Georgia, serif; }
+    .panel-title span { margin-left:auto; font:19px system-ui; color:#ddd8ce; }
+    .scan-wrap { position:relative; flex:1; min-height:0; background:#f8f8f5; overflow:hidden; }
+    .scan-canvas { position:absolute; top:0; bottom:0; left:50%; aspect-ratio:1414/1842; transform:translateX(-50%); }
+    .scan-canvas img { display:block; width:100%; height:100%; object-fit:fill; }
+    /* Full first text line: image pixels x=190–1175, y=130–170. */
+    .highlight { position:absolute; left:13.44%; top:7.06%; width:69.66%; height:2.17%; border:2px solid var(--amber); background:#d9a44116; box-shadow:0 0 0 1px #0006, 0 0 9px #d9a44155; }
+    .line-tag { position:absolute; right:-1px; top:100%; padding:2px 7px; background:var(--amber); color:#16130d; font:600 10px/1.2 system-ui; white-space:nowrap; }
+    .zoom { height:54px; flex:none; display:flex; align-items:center; gap:16px; padding:0 22px; border-top:1px solid var(--line); background:#191b1a; color:#c7c4bb; }
+    .zoom .value { padding:8px 22px; border-left:1px solid #3d3e39; border-right:1px solid #3d3e39; }
+    .reading { padding:25px 28px; overflow:hidden; }
+    .pali { font:24px/1.48 Georgia, "Times New Roman", serif; letter-spacing:.1px; }
+    .eyebrow { margin-bottom:13px; color:var(--amber); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .pali + .pali { margin-top:26px; }
+    .translation-line { margin-top:17px; padding:13px 14px; border-left:3px solid var(--amber); background:#1c1e1c; color:#e5e0d5; font:16px/1.45 Georgia,serif; }
+    .rule { margin-top:22px; padding-top:18px; border-top:1px solid #5a4d32; }
+    .glossary { display:grid; gap:7px; }
+    .gloss { display:grid; grid-template-columns:108px 1fr; gap:10px; align-items:baseline; padding:7px 9px; background:#1b1d1b; border-bottom:1px solid #34362f; }
+    .term { color:#efbb59; font:17px Georgia,serif; }
+    .meaning { color:#ccc8bd; font-size:13px; }
+    .translation { padding:30px 26px; overflow:hidden; }
+    blockquote { margin:0 0 24px; font:21px/1.42 Georgia, serif; }
+    .cards { border-top:1px solid #534d40; padding-top:20px; display:grid; gap:12px; }
+    .card { padding:15px; border:1px solid #4b493f; background:var(--soft); color:#ddd9ce; }
+    .card b { color:var(--amber); font-weight:600; }
+    .card a { color:#f2eee5; text-decoration-color:#8f7137; text-underline-offset:3px; }
+    .note { height:112px; color:#817e77; font-style:italic; }
+    .exegesis { display:grid; gap:13px; }
+    .teaching { padding:14px 15px; border-left:2px solid #8e6c2e; background:#1b1d1b; }
+    .teaching h3 { margin:0 0 5px; color:#efbb59; font:16px Georgia,serif; }
+    .teaching p { margin:0; color:#d2cec3; font-size:13px; line-height:1.48; }
+    footer { height:58px; display:flex; align-items:center; gap:20px; padding:0 34px; border-top:1px solid var(--line); color:#c8c5bc; background:#141615; }
+    footer .dot { font-size:12px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="top"><div class="menu">☰</div><h1>Kuthodaw Vinaya Reader</h1><div class="tools">⌕ ♧ ◫ ⚙</div></div>
+      <div class="crumb"><b>Pācittiya 6</b><span class="dot">•</span><span>Sharing a sleeping place</span><span class="dot">•</span><span>Restraint and clarity</span></div>
+    </header>
+    <main>
+      <section class="panel">
+        <div class="panel-title">Facsimile — selected passage<span>⛶ ↻ ⋮</span></div>
+        <div class="scan-wrap"><div class="scan-canvas"><img src="../Burma%20Tipitaka/Tipitaka_Burma_0010.jpg" alt="Lithographic facsimile page 11"><div class="highlight"><span class="line-tag">SELECTED PASSAGE</span></div></div></div>
+        <div class="zoom"><span>☝</span><span>−</span><span class="value">29%</span><span>＋</span><span style="margin-left:auto">▣　⛶</span></div>
+      </section>
+      <section class="panel">
+        <div class="panel-title">Passage &amp; glossary<span>⋮</span></div>
+        <div class="reading">
+          <div class="eyebrow">Pāli</div>
+          <div class="pali">“Yo pana bhikkhu mātugāmena sahaseyyaṁ kappeyya pācittiyan”ti.</div>
+          <div class="translation-line">“If a monk shares a sleeping place with a woman, he commits an offense requiring confession.”</div>
+          <div class="rule">
+            <div class="eyebrow">Glossary</div>
+            <div class="glossary">
+              <div class="gloss"><span class="term">yo pana</span><span class="meaning">whoever; “as for any…”</span></div>
+              <div class="gloss"><span class="term">bhikkhu</span><span class="meaning">a fully ordained Buddhist monk</span></div>
+              <div class="gloss"><span class="term">mātugāmena</span><span class="meaning">with a woman; instrumental singular</span></div>
+              <div class="gloss"><span class="term">saha-seyyaṁ</span><span class="meaning">a sleeping place shared together</span></div>
+              <div class="gloss"><span class="term">kappeyya</span><span class="meaning">should arrange or undertake; here, lie down</span></div>
+              <div class="gloss"><span class="term">pācittiyaṁ</span><span class="meaning">an offense to be acknowledged and confessed</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-title">Dharma exegesis<span>⋮</span></div>
+        <div class="translation">
+          <div class="eyebrow">The training behind the rule</div>
+          <div class="exegesis">
+            <div class="teaching"><h3>A boundary that supports freedom</h3><p>Vinaya restraint does not treat desire as conquered by willpower alone. It shapes the conditions around conduct, making mindfulness easier before ambiguity, intimacy, or temptation can gather force.</p></div>
+            <div class="teaching"><h3>“Together in a sleeping place”</h3><p>The rule’s own definitions specify an enclosed or mostly enclosed lodging after sunset. Its concern is a shared situation of privacy—not a judgment on women, but a clear monastic boundary around vulnerability and appearance.</p></div>
+            <div class="teaching"><h3>Confession as restoration</h3><p><i>Pācittiya</i> points toward acknowledgment rather than concealment. The breach is brought into the light, confessed, and used as material for renewed training. Accountability restores clarity to the practitioner and trust to the Saṅgha.</p></div>
+            <div class="teaching"><h3>The wider Dharma movement</h3><p>The passage moves from heedlessness toward <i>appamāda</i>: carefulness, transparency, and wise attention to causes. Freedom is protected through small, concrete acts of restraint.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><span>Bhikkhuvibhaṅga · Pācittiya 6</span><span class="dot">●</span><span>Restraint</span><span class="dot">●</span><span>Clarity</span><span class="dot">●</span><span>Communal trust</span></footer>
+  </div>
+</body>
+</html>

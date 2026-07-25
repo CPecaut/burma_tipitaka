@@ -1,0 +1,46 @@
+{
+  "_source": "kuthodawpitaka.org (Sitagu Buddhist Academy, Kuthodaw Piṭaka Digital Edition) — contents PDFs scraped 2026-07-24: 02_pacittiya_contents.pdf (Drive 1EP0L2ko86CdIB5fux_cf803t3xkuTWpD), mahāvagga contents (Drive 1VnI_f-BkuoDxxoN2cAsQRLvjPWddGoq_). Format of each ref: CS-Myanmar-edition page no / KP slab face / KP stone line no.",
+  "_note": "The Kuthodaw stelae carry the FIFTH Council (1871) recension. Stone line numbers refer to KPDL's numbered facsimile photos (e.g. Drive 1y1saPbme4IEuE5ei1JVLC3OXEwsEPm7a = slab 017a). Lithograph pages do NOT align 1:1 with stone faces everywhere: page 0071 ≈ face 027a with ~0 offset; page 0087 starts ~9 lines into face 035a; page 0109 spans 051a/~42 → 051b/~65.",
+  "0071": {
+    "face": "027a",
+    "anchors": [
+      {"label": "Pāc 88 tūlonaddha", "cs_page": 220, "face": "027a", "stone_line": 2,  "match": {"type": "header", "my": "၆. တူလောနဒ္ဓသိက္ခါပဒံ"}},
+      {"label": "Pāc 89 nisīdana", "cs_page": 221, "face": "027a", "stone_line": 12, "match": {"type": "header", "my": "၇. နိသီဒနသိက္ခါပဒံ"}},
+      {"label": "Pāc 90 kaṇḍuppaṭicchādi", "cs_page": 222, "face": "027a", "stone_line": 24, "match": {"type": "header", "my": "၈. ကဏ္ဍုပ္ပဋိစ္ဆာဒိသိက္ခါပဒံ"}},
+      {"label": "Pāc 91 vassikasāṭikā", "cs_page": 224, "face": "027a", "stone_line": 33, "match": {"type": "header", "my": "၉. ဝဿိကသာဋိကာသိက္ခါပဒံ"}},
+      {"label": "Pāc 92 nanda", "cs_page": 225, "face": "027a", "stone_line": 42, "match": {"type": "header", "my": "၁၀. နန္ဒသိက္ခါပဒံ"}},
+      {"label": "Pāṭidesanīya 1", "cs_page": 227, "face": "027a", "stone_line": 53, "match": {"type": "header", "my": "၁. ပဌမပါဋိဒေသနီယသိက္ခါပဒံ"}},
+      {"label": "Pāṭidesanīya 2", "cs_page": 229, "face": "027a", "stone_line": 73, "match": {"type": "header", "my": "၂. ဒုတိယပါဋိဒေသနီယသိက္ခါပဒံ"}}
+    ]
+  },
+  "0087": {
+    "face": "035a→035b",
+    "anchors": [
+      {"label": "Bhkn Pāc 33 (tuvaṭṭa 3)", "cs_page": 381, "face": "035a", "stone_line": 16, "match": {"type": "header", "my": "၃. တတိယသိက္ခါပဒံ"}},
+      {"label": "Bhkn Pāc 34 (tuvaṭṭa 4)", "cs_page": 382, "face": "035a", "stone_line": 28, "match": {"type": "header", "my": "၄. စတုတ္ထသိက္ခါပဒံ"}},
+      {"label": "Bhkn Pāc 35 (tuvaṭṭa 5)", "cs_page": 383, "face": "035a", "stone_line": 35, "match": {"type": "header", "my": "၅. ပဉ္စမသိက္ခါပဒံ"}},
+      {"label": "Bhkn Pāc 36 (tuvaṭṭa 6)", "cs_page": 385, "face": "035a", "stone_line": 54, "match": {"type": "header", "my": "၆. ဆဋ္ဌသိက္ခါပဒံ"}},
+      {"label": "Bhkn Pāc 37 (tuvaṭṭa 7)", "cs_page": 387, "face": "035a", "stone_line": 73, "match": {"type": "header", "my": "၇. သတ္တမသိက္ခါပဒံ"}},
+      {"label": "Bhkn Pāc 38 (tuvaṭṭa 8)", "cs_page": 389, "face": "035a", "stone_line": 80, "match": {"type": "header", "my": "၈. အဋ္ဌမသိက္ခါပဒံ"}},
+      {"label": "Bhkn Pāc 39 (tuvaṭṭa 9)", "cs_page": 390, "face": "035b", "stone_line": 2, "match": {"type": "header", "my": "၉. နဝမသိက္ခါပဒံ"}},
+      {"label": "Bhkn Pāc 40 (tuvaṭṭa 10)", "cs_page": 390, "face": "035b", "stone_line": 8, "match": {"type": "header", "my": "၁၀. ဒသမသိက္ခါပဒံ"}}
+    ]
+  },
+  "0109": {
+    "face": "051a→051b",
+    "anchors": [
+      {"label": "saṃkhittena pātimokkhuddesādi", "cs_page": 151, "face": "051a", "stone_line": 42, "match": {"type": "pn", "pn": "၁၅၁"}, "provisional": true},
+      {"label": "vinayapucchanakathā", "cs_page": 152, "face": "051a", "stone_line": 52, "match": {"type": "pn", "pn": "၁၅၂"}, "provisional": true},
+      {"label": "vinayavissajjanakathā", "cs_page": 153, "face": "051a", "stone_line": 57, "match": {"type": "pn", "pn": "၁၅၃"}, "provisional": true},
+      {"label": "codanākathā", "cs_page": 154, "face": "051a", "stone_line": 63, "match": {"type": "pn", "pn": "၁၅၄"}, "provisional": true},
+      {"label": "adhammakammapaṭikkosanādi", "cs_page": 154, "face": "051a", "stone_line": 68, "match": {"type": "pn", "pn": "၁၅၅"}, "provisional": true},
+      {"label": "pātimokkhuddesakājjhesanādi", "cs_page": 156, "face": "051a", "stone_line": 77, "match": {"type": "pn", "pn": "၁၅၆"}, "provisional": true},
+      {"label": "pakkhagaṇanādi-uggahaṇānujānanā", "cs_page": 157, "face": "051b", "stone_line": 6, "match": {"type": "pn", "pn": "၁၅၇"}, "provisional": true},
+      {"label": "pubbakaraṇānujānanā", "cs_page": 158, "face": "051b", "stone_line": 16, "match": {"type": "pn", "pn": "၁၅၈"}, "provisional": true},
+      {"label": "disaṃgamikādivatthu", "cs_page": 160, "face": "051b", "stone_line": 28, "match": {"type": "pn", "pn": "၁၆၀"}, "provisional": true},
+      {"label": "pārisuddhidānakathā", "cs_page": 161, "face": "051b", "stone_line": 40, "match": {"type": "pn", "pn": "၁၆၁"}, "provisional": true},
+      {"label": "chandadānakathā", "cs_page": 163, "face": "051b", "stone_line": 53, "match": {"type": "pn", "pn": "၁၆၃"}, "provisional": true},
+      {"label": "ñātakādiggahaṇakathā", "cs_page": 164, "face": "051b", "stone_line": 65, "match": {"type": "pn", "pn": "၁၆၄"}, "provisional": true}
+    ]
+  }
+}

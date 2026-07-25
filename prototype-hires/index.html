@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<script>
+(function(){try{
+  var th=localStorage.getItem('kuthodaw-theme')||'dark';
+  if(th!=='stele') document.documentElement.classList.add(th);
+  var hl=localStorage.getItem('kuthodaw-hl');
+  if(hl) document.documentElement.style.setProperty('--hl',hl);
+}catch(e){}})();
+</script>
+<title>ကုသိုလ်တော် ဝိနည်းဖတ်စာ — Kuthodaw Reader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* default: "stele" — whitewashed shrine, warm stone, oxide-red frame */
+  :root{
+    --bg:#eae2d0; --panel:#ded2b8; --ink:#33302a; --dim:#7d7260;
+    --accent:#993a28; --accent2:#6b5a38; --line:#c9bda0;
+    --hl:#bd8b0e; --hl-hover:#96751a;
+    --stagebg:#c4b696;
+  }
+  html.light{
+    --bg:#f5f1e8; --panel:#ede7d8; --ink:#2b2620; --dim:#7a715f;
+    --accent:#a06a10; --accent2:#4a7a3a; --line:#d8d0bd;
+    --hl:#c79310; --hl-hover:#cfc09a;
+    --stagebg:#f5f1e8;
+  }
+  html.dark{
+    --bg:#131314; --panel:#1c1c1e; --ink:#e6e5e1; --dim:#94948e;
+    --accent:#d4a24e; --accent2:#7fb069; --line:#2e2e32;
+    --hl:#d9a91f; --hl-hover:#57492a;
+    --stagebg:#191a1a;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.6 "Myanmar MN","Noto Sans Myanmar","Iowan Old Style",Georgia,serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  header{padding:8px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:15px;font-weight:600;margin-right:2px;white-space:nowrap}
+  header .sub{color:var(--dim);font-size:11.5px}
+  header .ctrl{margin-left:auto;display:flex;gap:5px;align-items:center;font-size:12px;color:var(--dim);flex-wrap:wrap}
+  button,select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer;font-size:13px;font-family:inherit}
+  button:hover{border-color:var(--accent)}
+  button.on{border-color:var(--accent);color:var(--accent)}
+  #main{flex:1;display:flex;min-height:0}
+  body.wide #main{flex-direction:column}
+  #stage{flex:1;overflow:auto;position:relative;background:var(--stagebg,var(--bg));cursor:grab}
+  body.wide #stage{flex:1 1 58%}
+  #stage.dragging{cursor:grabbing}
+  #canvas{position:relative;transform-origin:0 0;margin:0 auto}
+  #canvas img{display:block;width:100%;aspect-ratio:3898/5079;background:transparent}
+  #canvas.loading img{background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--panel) 60%,var(--bg)) 0 42px,var(--bg) 42px 46px)}
+  /* stele/light: multiply the scan onto the theme ground — white paper becomes exactly --bg */
+  html:not(.dark) #canvas{background:var(--stagebg,var(--bg))}
+  html:not(.dark) #canvas img{mix-blend-mode:multiply}
+  html.dark #canvas img{filter:invert(0.92) hue-rotate(180deg) contrast(0.95)}
+  /* placeholder colors are pre-inverted so the dark-mode filter renders them dark */
+  html.dark #canvas.loading img{background:repeating-linear-gradient(180deg,#e2dfd9 0 42px,#efede9 42px 46px)}
+  .sbox{position:absolute;pointer-events:auto;mix-blend-mode:lighten;background:transparent}
+  html.dark .sbox{mix-blend-mode:darken}
+  .sbox.hov{background:var(--hl-hover)}
+  .sbox.active{background:var(--hl)}
+  #side{width:412px;min-width:330px;border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:16px 22px}
+  body.wide #side{width:100%;min-width:0;flex:1 1 42%;border-left:none;border-top:1px solid var(--line);padding:14px 30px}
+  body.wide #content{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:0 40px;align-items:start}
+  body.wide #content .colA{grid-column:1}
+  body.wide #content .colB{grid-column:2}
+  body.wide #content .colC{grid-column:3}
+  .pos{color:var(--dim);font-size:12px;margin:0 4px;white-space:nowrap}
+  #tilesbtn{font-size:17px;padding:2px 10px;margin-right:6px}
+  #tiles{display:none;position:fixed;inset:0;z-index:25;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);align-items:center;justify-content:center}
+  #tiles.show{display:flex}
+  #tilegrid{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;padding:30px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;cursor:pointer;text-align:center;box-shadow:0 10px 34px rgba(0,0,0,.25);transition:transform .12s}
+  .tile:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .tile.cur{outline:2px solid var(--accent)}
+  .tile img{width:190px;border-radius:6px;display:block}
+  html.dark .tile img{filter:invert(0.92) hue-rotate(180deg)}
+  .tile .tp{font-size:14px;margin-top:8px}
+  .tile .tv{font-size:11px;color:var(--dim);max-width:190px;line-height:1.5}
+  #certbadge{position:fixed;right:16px;bottom:14px;z-index:15;display:none;cursor:help;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:5px 13px;font-size:13px;color:var(--dim)}
+  #certbadge.show{display:block}
+  #certbadge .tip{display:none;position:absolute;right:0;bottom:120%;width:300px;background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:12px 15px;font-size:13.5px;line-height:1.8;color:var(--ink);box-shadow:0 10px 34px rgba(0,0,0,.3)}
+  #certbadge:hover .tip{display:block}
+  #certbadge .tip b{color:var(--accent2)}
+  button{touch-action:manipulation}
+  @media (max-width:760px){
+    header{padding:5px 6px;gap:3px;flex-wrap:nowrap;overflow-x:auto}
+    header h1{display:none}
+    header .sub{display:none}
+    #zout,#zin,#zval,#zfit{display:none}
+    header .ctrl{gap:3px;flex-wrap:nowrap}
+    button,select{padding:6px 9px;font-size:14px}
+    #main{flex-direction:column}
+    #stage{flex:1 1 55%;touch-action:pan-x pan-y}
+    #side{width:100%;min-width:0;flex:1 1 45%;border-left:none;border-top:1px solid var(--line);padding:12px 16px}
+    #side .mytext{font-size:18px;line-height:1.95}
+    body.wide #content{display:block}
+    #certbadge{right:10px;bottom:10px;font-size:12px}
+    #certbadge .tip{width:78vw}
+    .tile img{width:128px}
+    #tilegrid{gap:14px;padding:16px}
+    #helpbox{max-width:92vw;padding:18px 20px;font-size:13px}
+    .pos{font-size:11px}
+  }
+  .rule{color:var(--accent);font-size:13.5px;font-weight:600}
+  .rulesum{color:var(--dim);font-size:12.5px;margin:2px 0 12px}
+  .mytext{font-size:20px;line-height:2.05;margin-bottom:11px}
+  .rotext{font-style:italic;color:var(--accent);opacity:.85;font-size:14.5px;margin-bottom:11px;font-family:Georgia,serif}
+  .entext{font-size:15px;margin-bottom:8px}
+  .noen{color:var(--dim);font-size:13px;font-style:italic;margin-bottom:8px}
+  .cert{font-size:11.5px;color:var(--dim);margin-bottom:10px;padding:5px 9px;border:1px dashed var(--line);border-radius:6px}
+  .cert b{color:var(--accent2)}
+  h3{font-size:12px;color:var(--accent2);letter-spacing:.05em;margin:14px 0 8px;border-top:1px solid var(--line);padding-top:12px}
+  body.wide h3{border-top:none;margin-top:2px}
+  .term{margin-bottom:8px;font-size:13.5px}
+  .term .tm{font-size:15px}
+  .term .tr{color:var(--accent);font-style:italic;font-family:Georgia,serif}
+  .term .tg{color:var(--dim)}
+  .exe{font-size:14.5px;line-height:1.85}
+  .hint{color:var(--dim);font-size:13.5px;margin-top:24px;line-height:1.9}
+  #help{display:none;position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(6px);align-items:center;justify-content:center}
+  #help.show{display:flex}
+  #helpbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 34px;max-width:560px;max-height:80vh;overflow-y:auto;font-size:14px;line-height:2;box-shadow:0 14px 50px rgba(0,0,0,.3)}
+  #helpbox h2{font-size:16px;margin-bottom:12px;color:var(--accent)}
+  #helpbox td{padding:3px 14px 3px 0;vertical-align:top}
+  #helpbox td:first-child{color:var(--accent);white-space:nowrap;font-family:Georgia,serif}
+  #helpbox .close{margin-top:16px}
+  #helpbox .note{color:var(--dim);font-size:12.5px;margin-top:12px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+  <button id="tilesbtn" title="pages">⊞</button>
+  <h1 id="title"></h1>
+  <span class="sub" id="pagetitle"></span>
+  <span class="ctrl">
+    <button id="prev">←</button>
+    <button id="next">→</button>
+    <span class="pos" id="pos"></span>
+    <button id="lang">EN</button>
+    <button id="dark" title="dark mode">◐</button>
+    <button id="widebtn"></button>
+    <button id="helpbtn">?</button>
+    <button id="zout">−</button><span id="zval">100%</span><button id="zin">+</button>
+    <button id="zfit"></button>
+  </span>
+</header>
+<div id="main">
+  <div id="stage"><div id="canvas"><img id="pageimg" alt=""></div>
+    <div id="help"><div id="helpbox"></div></div>
+    <div id="tiles"><div id="tilegrid"></div></div>
+  </div>
+  <div id="certbadge"><span id="certlbl"></span><div class="tip" id="certtip"></div></div>
+  <div id="side">
+    <div id="content"></div>
+  </div>
+</div>
+<script src="data-0071.js"></script>
+<script src="data-0087.js"></script>
+<script src="data-0109.js"></script>
+<script>
+const I18N={
+ my:{
+  title:"ကုသိုလ်တော် ဝိနည်းဖတ်စာ",
+  wide:"⬌ ကျယ်", fit:"အံဝင်", passage:(a,b)=>`စာပိုဒ် ${mynum(a)} / ${mynum(b)}`,
+  pin:"📌 ပင်ထားသည် — မြားခလုတ်ဖြင့် ဆက်သွားနိုင်သည်၊ ထပ်နှိပ်လျှင် (သို့) Esc ဖြင့် ဖြုတ်နိုင်သည်",
+  glossary:"ဝေါဟာရ", exegesis:"ဓမ္မအနက်ဖွင့်",
+  noen:"ဤစာကြောင်းအတွက် တိုက်ရိုက်ဘာသာပြန် မရှိသေး — ထပ်တလဲလဲ ပုံသေစာပိုဒ်ဖြစ်၍ အနီးရှိ စာပိုဒ်များ၏ ဘာသာပြန်ကို ကြည့်ပါ",
+  cert:{A:"<b>အလွန်မြင့်</b> — ဤစာကြောင်းကို ပညာရှင်စစ်ဆေးပြီး (စာလုံးအနည်းငယ်အတွင်း တိကျ)",
+        B:"<b>မြင့်</b> — အတည်ပြုမျဉ်းကြောင်းအနီး (± စာကြောင်းထက်ဝက်ခန့်)",
+        C:"<b>အလယ်အလတ်</b> — အတည်ပြုမျဉ်းကြောင်းများအကြား (± စာကြောင်းတစ်ကြောင်းခန့်)"},
+  certLabel:"ကျောက်စာနှင့် ကိုက်ညီမှု",
+  certShort:"ကိုက်ညီမှု",
+  hint:"<b style='color:var(--accent)'>အသုံးပြုနည်း —</b><br>၁။ ကျောက်စာပုံပေါ် <b>မောက်စ်ရွှေ့</b>ပါ — ထောက်မိသော စာပိုဒ်ကို အရောင်ခြယ်ပြီး ဤနေရာတွင် အနက်ပြပါမည်<br>၂။ <b>← →</b> ခလုတ်ဖြင့် စာပိုဒ်များကို အစဉ်လိုက် ဖတ်ပါ<br>၃။ <b>ကလစ်</b>နှိပ်၍ စာပိုဒ်ကို ပင်ထားနိုင်သည်<br>၄။ <b>⌘ + လှိမ့်</b> ဖြင့် ချဲ့ကြည့်ပါ၊ <b>ဆွဲ</b>၍ ရွှေ့ပါ<br>၅။ အသေးစိတ်ကို <b>?</b> ခလုတ်တွင် ကြည့်ပါ",
+  help:`<h2>အသုံးပြုနည်း</h2><table>
+   <tr><td>မောက်စ်ရွှေ့</td><td>ထောက်မိသော စာပိုဒ်ကို အရောင်ခြယ်ပြီး အနက်ပြသည်</td></tr>
+   <tr><td>ကလစ်</td><td>စာပိုဒ်ကို ပင်ထားသည် / ဖြုတ်သည်</td></tr>
+   <tr><td>← →</td><td>စာပိုဒ်များကို ရှေ့နောက် သွားသည်</td></tr>
+   <tr><td>Esc</td><td>ပင်ဖြုတ်သည် / ဤအကူအညီကို ပိတ်သည်</td></tr>
+   <tr><td>⌘ + လှိမ့်</td><td>ချဲ့ / ချုံ့</td></tr>
+   <tr><td>ဆွဲ</td><td>ပုံကို ရွှေ့သည်</td></tr>
+   <tr><td>⊞</td><td>ဘယ်ဘက်အပေါ်ထောင့် — စာမျက်နှာများကို ပုံစုံဖြင့် ရွေးချယ်သည်</td></tr>
+   <tr><td>◐ ☾ ☀</td><td>အရောင်စနစ် — ကျောက်စာရိပ်သာ / ညသုံး / လင်းသော — အစဉ်လိုက် ပြောင်းသည်</td></tr>
+   <tr><td>⬌</td><td>ကျယ်မုဒ် — ပုံကို အပြည့်၊ စာကို အောက်တွင်</td></tr>
+   <tr><td>EN</td><td>အင်္ဂလိပ်ဘာသာ ပြောင်းသည်</td></tr></table>
+   <div class="note">ပြသထားသော ပါဠိစာသည် ဆဋ္ဌသံဂါယနာ (ချဋ္ဌသင်္ဂီတိ) မူကို ကိုးကား၍ ကျောက်စာနှင့် ချိန်ညှိထားခြင်းဖြစ်သည်။ ကုသိုလ်တော်ကျောက်စာမူသည် အသေးစိတ်တွင် ကွဲလွဲနိုင်သည်။ စာကြောင်းတိုင်း၏ «ကျောက်စာနှင့် ကိုက်ညီမှု» အဆင့်ကို စာပိုဒ်တိုင်းအောက်တွင် ဖော်ပြထားသည်။</div>
+   <button class="close" onclick="document.getElementById('help').classList.remove('show')">ပိတ်မည်</button>`,
+ },
+ en:{
+  title:"Kuthodaw Vinaya Reader",
+  wide:"⬌ wide", fit:"fit", passage:(a,b)=>`passage ${a} / ${b}`,
+  pin:"📌 pinned — arrows still navigate; click again or press Esc to release",
+  glossary:"Glossary", exegesis:"Dharma exegesis",
+  noen:"No direct translation for this sentence — a formulaic permutation clause; see neighbouring passages for the pattern",
+  cert:{A:"<b>Very high</b> — this line was directly verified by expert reading (accurate to a few characters)",
+        B:"<b>High</b> — near a verified anchor line (± about half a line)",
+        C:"<b>Moderate</b> — between verified anchor lines (± about one line)"},
+  certLabel:"Match certainty vs. the stone",
+  certShort:"certainty",
+  hint:"Move the mouse over the inscription, or press → to step through the passages in reading order.<br><br>Every sentence on this page has its own image geometry. The highlight tints only the inked strokes — no boxes.",
+  help:`<h2>How to use</h2><table>
+   <tr><td>hover</td><td>highlights the passage under the mouse and shows its meaning</td></tr>
+   <tr><td>click</td><td>pin / unpin a passage</td></tr>
+   <tr><td>← →</td><td>previous / next passage in reading order</td></tr>
+   <tr><td>Esc</td><td>release pin / close this help</td></tr>
+   <tr><td>⌘ + scroll</td><td>zoom</td></tr>
+   <tr><td>drag</td><td>pan the image</td></tr>
+   <tr><td>⊞</td><td>upper left — tiled page picker</td></tr>
+   <tr><td>◐ ☾ ☀</td><td>theme — cycles stele (default) / dark / light; dark also inverts the lithograph</td></tr>
+   <tr><td>⬌</td><td>wide mode — full-width image, commentary below</td></tr>
+   <tr><td>EN / မြန်မာ</td><td>switch interface language</td></tr></table>
+   <div class="note">The Pāli shown is the Chaṭṭha Saṅgāyana text aligned to the stone facsimile; the Kuthodaw recension may differ in details. Each passage carries a per-sentence certainty grade ("match certainty") shown beneath the translation.</div>
+   <button class="close" onclick="document.getElementById('help').classList.remove('show')">Close</button>`,
+ }
+};
+const PAGE_IDS=['0071','0087','0109'];
+const mynum=n=>String(n).replace(/\d/g,d=>'၀၁၂၃၄၅၆၇၈၉'[d]);
+const VOLL={
+ '0071':{my:'ပါစိတ္တိယပါဠိ — စာမျက်နှာ ၇၂',en:'Pācittiyapāḷi — printed page 72'},
+ '0087':{my:'ဘိက္ခုနီဝိဘင်း — စာမျက်နှာ ၈၈',en:'Pācittiyapāḷi (Bhikkhunīvibhaṅga) — printed page 88'},
+ '0109':{my:'ဥပေါသထက္ခန္ဓက — စာမျက်နှာ ၁၁၀',en:'Mahāvaggapāḷi (Uposathakkhandhaka) — printed page 110'}};
+let lang='my';   // always land in Burmese; EN lasts only for the session
+let cur=localStorage.getItem('kuthodaw-page')||'0071';
+if(!window.PAGES[cur]) cur='0071';
+let D=window.PAGES[cur];
+let zoom=0.35, active=-1, pinned=false, boxEls=[];
+let hoverLock=false, lockPos=null;
+window.addEventListener('mousemove',e=>{
+  if(!hoverLock)return;
+  if(!lockPos){lockPos={x:e.clientX,y:e.clientY};return;}
+  if(Math.hypot(e.clientX-lockPos.x,e.clientY-lockPos.y)>45){hoverLock=false;lockPos=null;}
+},true);
+
+const img=document.getElementById('pageimg');
+const canvas=document.getElementById('canvas'), stage=document.getElementById('stage'), side=document.getElementById('side');
+const T=()=>I18N[lang];
+
+function setZoom(z,cx,cy){
+  const oz=zoom; zoom=Math.min(3,Math.max(0.1,z));
+  const w=D.imgw*zoom;
+  if(cx!==undefined){
+    const rx=(stage.scrollLeft+cx)/(D.imgw*oz), ry=(stage.scrollTop+cy)/(D.imgh*oz);
+    canvas.style.width=w+'px';
+    stage.scrollLeft=rx*D.imgw*zoom-cx; stage.scrollTop=ry*D.imgh*zoom-cy;
+  } else canvas.style.width=w+'px';
+  document.getElementById('zval').textContent=Math.round(zoom*100)+'%';
+}
+document.getElementById('zin').onclick=()=>setZoom(zoom*1.1,stage.clientWidth/2,stage.clientHeight/2);
+document.getElementById('zout').onclick=()=>setZoom(zoom/1.1,stage.clientWidth/2,stage.clientHeight/2);
+document.getElementById('zfit').onclick=()=>setZoom(stage.clientWidth/D.imgw);
+function fitPage(){setZoom(Math.min(stage.clientWidth/D.imgw, stage.clientHeight/D.imgh));
+  stage.scrollLeft=Math.max(0,(D.imgw*zoom-stage.clientWidth)/2);}
+let anim=null;
+function animateView(tz,tl,tt,ms){
+  if(anim) cancelAnimationFrame(anim.raf);
+  const z0=zoom,l0=stage.scrollLeft,t0=stage.scrollTop,st=performance.now();
+  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  function stepA(now){
+    const p=Math.min(1,(now-st)/(ms||800)),e=ease(p);
+    setZoom(z0+(tz-z0)*e);
+    stage.scrollLeft=l0+(tl-l0)*e;
+    stage.scrollTop=t0+(tt-t0)*e;
+    if(p<1) anim={raf:requestAnimationFrame(stepA)}; else anim=null;
+  }
+  anim={raf:requestAnimationFrame(stepA)};
+}
+function zoomToSentence(s){
+  if(!s.boxes.length) return;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  s.boxes.forEach(b=>{x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[0]+b[2]);y1=Math.max(y1,b[1]+b[3]);});
+  const bw=x1-x0,bh=y1-y0;
+  const tz=Math.min(2.2,Math.max(0.3,Math.min(stage.clientWidth*0.86/bw, stage.clientHeight*0.6/bh)));
+  const off=Math.max(0,(stage.clientWidth-D.imgw*tz)/2);
+  const tl=Math.max(0,(x0+bw/2)*tz+off-stage.clientWidth/2);
+  const tt=Math.max(0,(y0+bh/2)*tz-stage.clientHeight/2);
+  animateView(tz,tl,tt,850);
+}
+stage.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey){e.preventDefault();
+    const r=stage.getBoundingClientRect();
+    setZoom(zoom*(e.deltaY<0?1.06:1/1.06),e.clientX-r.left,e.clientY-r.top);}
+},{passive:false});
+let drag=null;
+stage.addEventListener('mousedown',e=>{if(e.target.closest('#helpbox'))return;drag={x:e.clientX,y:e.clientY,l:stage.scrollLeft,t:stage.scrollTop,moved:false};stage.classList.add('dragging')});
+window.addEventListener('mousemove',e=>{if(drag){if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>4)drag.moved=true;stage.scrollLeft=drag.l-(e.clientX-drag.x);stage.scrollTop=drag.t-(e.clientY-drag.y);}});
+window.addEventListener('mouseup',()=>{setTimeout(()=>drag=null,0);stage.classList.remove('dragging')});
+
+const darkBtn=document.getElementById('dark');
+const THEMES=['stele','dark','light'];
+let theme=localStorage.getItem('kuthodaw-theme')||'dark';
+function setTheme(th){
+  theme=th;
+  document.documentElement.classList.remove('dark','light');
+  if(th!=='stele') document.documentElement.classList.add(th);
+  darkBtn.textContent=th==='stele'?'◐':(th==='dark'?'☾':'☀');
+  localStorage.setItem('kuthodaw-theme',th);
+}
+darkBtn.onclick=()=>setTheme(THEMES[(THEMES.indexOf(theme)+1)%THEMES.length]);
+setTheme(theme);
+const hlOverride=localStorage.getItem('kuthodaw-hl');
+if(hlOverride) document.documentElement.style.setProperty('--hl',hlOverride);
+
+const wideBtn=document.getElementById('widebtn');
+wideBtn.onclick=()=>{
+  const on=!document.body.classList.contains('wide');
+  document.body.classList.toggle('wide',on);
+  wideBtn.classList.toggle('on',on);
+  setTimeout(()=>{ if(on) setZoom(1.0); else document.getElementById('zfit').click();
+    if(active>=0) activate(active,true); },30);
+};
+document.getElementById('helpbtn').onclick=()=>document.getElementById('help').classList.toggle('show');
+
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function buildOverlays(){
+  canvas.querySelectorAll('.sbox').forEach(d=>d.remove());
+  boxEls=[];
+  D.sentences.forEach((s,i)=>{
+    boxEls[i]=[];
+    s.boxes.forEach(b=>{
+      const d=document.createElement('div');
+      d.className='sbox';
+      d.style.left=(100*b[0]/D.imgw)+'%';
+      d.style.top=(100*b[1]/D.imgh)+'%';
+      d.style.width=(100*b[2]/D.imgw)+'%';
+      d.style.height=(100*b[3]/D.imgh)+'%';
+      d.addEventListener('mouseenter',()=>{if(hoverLock)return; if(!pinned)activate(i); else boxEls[i].forEach(x=>x.classList.add('hov'))});
+      d.addEventListener('mouseleave',()=>boxEls[i].forEach(x=>x.classList.remove('hov')));
+      d.addEventListener('click',e=>{
+        if(drag&&drag.moved)return;
+        e.stopPropagation();
+        if(pinned&&active===i){pinned=false;side.classList.remove('pinned');}
+        else{pinned=true;activate(i);side.classList.add('pinned');zoomToSentence(s);}});
+      canvas.appendChild(d); boxEls[i].push(d);
+    });
+  });
+}
+function activate(i,scroll){
+  if(i<0||i>=D.sentences.length)return;
+  if(active>=0&&boxEls[active]) boxEls[active].forEach(d=>d.classList.remove('active'));
+  active=i;
+  boxEls[i].forEach(d=>d.classList.add('active'));
+  const s=D.sentences[i], R=D.rules[s.rule]||['','','','','',''];
+  const t=T(), my=(lang==='my');
+  const rTitle=my?(R[3]||R[0]):R[0], rSum=my?(R[4]||R[1]):R[1], rExe=my?(R[5]||R[2]):R[2];
+  const _mob=innerWidth<761;
+  document.getElementById('pos').textContent=_mob
+    ?((lang==='my')?mynum(i+1)+'/'+mynum(D.sentences.length):(i+1)+'/'+D.sentences.length)
+    :t.passage(i+1,D.sentences.length);
+  let a='',b='',c='';
+  document.getElementById('certbadge').classList.add('show');
+  document.getElementById('certlbl').textContent='ⓘ';
+  document.getElementById('certtip').innerHTML=`${t.certLabel}<br>${t.cert[s.cert||'C']}`;
+  a+=`<div class="rule">${rTitle}</div><div class="rulesum">${rSum}</div>`;
+  a+=`<div class="mytext">${esc(s.my)}</div>`;
+  if(!my){
+    if(s.ro) a+=`<div class="rotext">${esc(s.ro)}</div>`;
+    if(s.en) a+=`<div class="entext">${esc(s.en)}</div>`;
+    else a+=`<div class="noen">${t.noen}</div>`;
+  }
+  if(s.gloss&&s.gloss.length){
+    b+=`<h3>${t.glossary}</h3>`;
+    s.gloss.forEach(g=>{b+=`<div class="term"><span class="tm">${g.my}</span> · <span class="tr">${g.ro}</span> — <span class="tg">${my?g.gm:g.ge}</span></div>`});
+  }
+  if(rExe) c+=`<h3>${t.exegesis} — ${rTitle}</h3><div class="exe">${rExe}</div>`;
+  document.getElementById('content').innerHTML=
+    `<div class="colA">${a}</div><div class="colB">${b}</div><div class="colC">${c}</div>`;
+  if(scroll&&s.boxes.length){
+    const bx=s.boxes[0];
+    stage.scrollTo({left:(bx[0]+bx[2]/2)*zoom-stage.clientWidth/2,
+                    top:(bx[1]+bx[3]/2)*zoom-stage.clientHeight/2,behavior:'smooth'});
+  }
+}
+function step(d){
+  hoverLock=true;lockPos=null;
+  if(active<0){activate(d>0?0:D.sentences.length-1,true);return;}
+  const n=active+d, pi=PAGE_IDS.indexOf(cur);
+  if(n>=D.sentences.length){
+    if(pi<PAGE_IDS.length-1){loadPage(PAGE_IDS[pi+1]);activate(0,true);}
+    return;
+  }
+  if(n<0){
+    if(pi>0){loadPage(PAGE_IDS[pi-1]);activate(D.sentences.length-1,true);}
+    return;
+  }
+  activate(n,true);
+}
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+window.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();step(1);}
+  else if(e.key==='Escape'){
+    pinned=false;side.classList.remove('pinned');
+    document.getElementById('help').classList.remove('show');tiles.classList.remove('show');
+    const fz=Math.min(stage.clientWidth/D.imgw,stage.clientHeight/D.imgh);
+    animateView(fz,Math.max(0,(D.imgw*fz-stage.clientWidth)/2),0,700);
+  }
+});
+
+const tiles=document.getElementById('tiles');
+function buildTiles(){
+  const grid=document.getElementById('tilegrid');
+  grid.innerHTML='';
+  PAGE_IDS.forEach(p=>{
+    const d=window.PAGES[p];
+    const el=document.createElement('div');
+    el.className='tile'+(p===cur?' cur':'');
+    el.innerHTML=`<img src="thumb-${p}.jpg" alt=""><div class="tp">${(lang==='my')?('စာမျက်နှာ '+mynum(d.printed)):('page '+d.printed)}</div><div class="tv">${(VOLL[p]||{})[lang]||d.volume}</div>`;
+    el.onclick=()=>{tiles.classList.remove('show');loadPage(p);};
+    grid.appendChild(el);
+  });
+}
+document.getElementById('tilesbtn').onclick=()=>{buildTiles();tiles.classList.toggle('show');};
+tiles.addEventListener('click',e=>{if(e.target===tiles)tiles.classList.remove('show');});
+function applyLang(){
+  const t=T();
+  document.documentElement.lang=lang;
+  document.getElementById('title').textContent=t.title;
+  document.getElementById('lang').textContent=(lang==='my')?'EN':'မြန်မာ';
+  wideBtn.textContent=(innerWidth<761)?'⬌':t.wide;
+  document.getElementById('zfit').textContent=t.fit;
+  document.getElementById('helpbox').innerHTML=t.help;
+  document.getElementById('pagetitle').textContent=(VOLL[cur]||{})[lang]||D.volume;
+  if(tiles.classList.contains('show')) buildTiles();
+  if(active>=0) activate(active); else{document.getElementById('content').innerHTML=`<div class="hint">${t.hint}</div>`;document.getElementById('certbadge').classList.remove('show');}
+}
+document.getElementById('lang').onclick=()=>{lang=(lang==='my')?'en':'my';applyLang();};
+function loadPage(p){
+  cur=p; D=window.PAGES[p]; localStorage.setItem('kuthodaw-page',p);
+  active=-1; pinned=false; side.classList.remove('pinned');
+  hoverLock=true; lockPos=null;
+  canvas.classList.add('loading');
+  img.removeAttribute('src');            // drop the old page instantly — blank slate
+  requestAnimationFrame(()=>{img.src='page-'+p+'.jpg';});  // baseline JPEG streams in top-to-bottom
+  buildOverlays();
+  applyLang();
+  fitPage();
+  activate(Math.floor(Math.random()*D.sentences.length));
+}
+loadPage(cur);
+img.onload=()=>{canvas.classList.remove('loading');if(!document.body.classList.contains('wide'))fitPage()};
+// touch: pinch to zoom (native scroll handles panning)
+let pinch=null;
+stage.addEventListener('touchstart',e=>{
+  if(e.touches.length===2){
+    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    pinch={d0:d,z0:zoom};
+  }
+},{passive:true});
+stage.addEventListener('touchmove',e=>{
+  if(pinch&&e.touches.length===2){
+    e.preventDefault();
+    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    const r=stage.getBoundingClientRect();
+    const cx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left;
+    const cy=(e.touches[0].clientY+e.touches[1].clientY)/2-r.top;
+    setZoom(pinch.z0*d/pinch.d0,cx,cy);
+  }
+},{passive:false});
+stage.addEventListener('touchend',()=>{pinch=null},{passive:true});
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+ "0109-line81": {
+  "page": "0109",
+  "line": 81,
+  "status": "correlated (1:1)",
+  "cert": "witness-verified",
+  "transcription_roman": "…si | atha kho tesaṁ bhikkhūnaṁ etadahosi: 'bhagavatā paññattaṁ theradhikaṁ pātimokkhan'ti; ayañca amhākaṁ thero bālo abyatto, na jānāti uposathaṁ vā uposathakammaṁ vā pātimokkhaṁ (vā)…",
+  "canon_flat": [
+   205162,
+   205315
+  ],
+  "note": "reads cleanly against CSCD §157; disproved the expansion-zone hypothesis for this stretch"
+ },
+ "0109-line82": {
+  "page": "0109",
+  "line": 82,
+  "status": "correlated (1:1)",
+  "cert": "witness-verified",
+  "transcription_roman": "(pātimokkhu)ddesaṁ vā | kathaṁ nu kho amhehi paṭipajjitabban'ti | bhagavato etamatthaṁ ārocesuṁ | anujānāmi bhikkhave yo tattha bhikkhu byatto paṭibalo, tassādheyyaṁ pātimokkhan'ti | tena kho…",
+  "canon_flat": [
+   205315,
+   205498
+  ],
+  "note": "end of line lands exactly at the 205484 'tena kho' — pinpointed the true §158 boundary and exposed the misanchored line 86"
+ },
+ "0071-line73": {
+  "page": "0071",
+  "line": 73,
+  "status": "DIVERGENT — stone abbreviates",
+  "cert": "witness-partial",
+  "transcription_roman": "…(paṭig)gahetvā khādati vā bhuñjati vā, āpatti pāṭidesanīyassa | … khādanīyaṁ vā bhojanīyaṁ vā 'khādissāmi bhuñjissāmī'ti paṭiggaṇhāti, āpa(tti dukkaṭassa) | …(upa)nikkhipitvā deti antarārāme (bhikkhunupassaye?)…",
+  "canon_flat_touched": [
+   281230,
+   281780
+  ],
+  "note": "single stone line spans ~350-500 CSCD chars of §555-556: the stone omits part of the repeated permutation clauses (vematika/saññī triads and/or ekato-upasampannā variants) that CSCD writes in full. Lines 67-79 of 0071 are therefore approximate; exact fidelity requires transcribing each line of this stretch. Inferred stone reading: permutation summary jumping from the pāṭidesanīya clause directly to the khādissāmi-dukkaṭa clause and the anāpatti list."
+ }
+}

@@ -1,0 +1,1 @@
+{"lines": 86, "gramRecallMean": 0.018, "gramRecallMedian": 0.01, "beatsShiftPct": 19.8, "sentences": 268, "enMatched": 204, "note": "4-gram recall = share of each OCR line's character 4-grams found in its assigned canonical span; shift test compares against \u00b11-line alternatives."}

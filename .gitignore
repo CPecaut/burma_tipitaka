@@ -1,0 +1,15 @@
+.DS_Store
+Burma Tipitaka-2-001.zip
+Tipitaka Sample Inscriptions/*.TIF
+
+# Keep source imagery local; publish only the six samples used by
+# https://speakreading.com/kuthodaw/
+*.jpg
+*.png
+*.pdf
+!prototype-hires/page-0071.jpg
+!prototype-hires/page-0087.jpg
+!prototype-hires/page-0109.jpg
+!prototype-hires/thumb-0071.jpg
+!prototype-hires/thumb-0087.jpg
+!prototype-hires/thumb-0109.jpg

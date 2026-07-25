@@ -1,0 +1,324 @@
+{
+ "0071": {
+  "book": "vin02m1 (Pācittiyapāḷi, bhikkhu section)",
+  "printed": "72",
+  "anchors": [
+   {
+    "line": 3,
+    "flat": 269575,
+    "read": "အညဿတ္ထာယ ကရောတိ ဝါ ကာရာပေတိ ဝါ … အနာပတ္တိ ပမာဏိကံ ကရောတိ",
+    "canon": "§524→§525 (Pāc 87 permutations → anāpatti)",
+    "method": "visual read, disambiguated among 4 pamāṇika instances by whole-page consistency"
+   },
+   {
+    "line": 17,
+    "flat": 271846,
+    "read": "…evañca pana … uddiseyyātha | nisīdanaṁ pana bhikkhunā kārayamānena…",
+    "canon": "first nisīdana promulgation (Pāc 89)",
+    "method": "visual read; chose 1st of 2 identical statements by segment-rate consistency"
+   },
+   {
+    "line": 24,
+    "flat": 273595,
+    "read": "…yaṁ diyaḍḍhaṁ dasā vidatthi | taṁ atikkāmetvā karoti … payoge dukkaṭaṁ",
+    "canon": "§534 analysis (not §533 rule — distinguished by atikkāmetvā-payoge vs atikkāmayato-chedanakaṁ)",
+    "method": "visual read"
+   },
+   {
+    "line": 30,
+    "flat": 274651,
+    "read": "vigarahi buddho bhagavā …pe… kathañhi nāma tumhe moghapurisā appamāṇikāyo kaṇḍuppaṭicchādiyo",
+    "canon": "§536 kaṇḍu rebuke",
+    "method": "visual read; exposed +761 char drift = peyyāla divergence"
+   },
+   {
+    "line": 35,
+    "flat": 275269,
+    "read": "…ṁ desetabbaṁ | attanā vippakataṁ attanā pariyosāpeti",
+    "canon": "§540 permutations",
+    "method": "visual read, unique in window"
+   },
+   {
+    "line": 38,
+    "flat": 275847,
+    "read": "…(anāthapiṇḍika)ssa ārāme | tena kho pana samayena…",
+    "canon": "§541 vassikasāṭikā nidāna",
+    "method": "visual read, unique in window"
+   },
+   {
+    "line": 45,
+    "flat": 276123,
+    "read": "āpatti dukkaṭassa | aññena kataṁ paṭilabhitvā… (before niṭṭhitaṁ navamaṁ colophon)",
+    "canon": "§545 end",
+    "method": "visual read + unique colophon"
+   },
+   {
+    "line": 52,
+    "flat": 277808,
+    "read": "yo pana bhikkhu sugatacīvarappamāṇaṁ…",
+    "canon": "§547 Nanda rule statement",
+    "method": "visual read, unique in window"
+   },
+   {
+    "line": 59,
+    "flat": 279196,
+    "read": "…kāle aññataraṁ bhikkhuṁ passitvā etadavoca handāyya bhikkhaṁ paṭiggaṇhā",
+    "canon": "Pd1 nidāna day 1 (aññataraṁ distinguishes from days 2-3 taṁ)",
+    "method": "visual read"
+   },
+   {
+    "line": 66,
+    "flat": 280419,
+    "read": "…| yo pana bhikkhu aññātikāya bhikkhuniyā antaragharaṁ paviṭṭhāya… + §554 aññātikā nāma mātito",
+    "canon": "Pd1 rule §553→§554",
+    "method": "two-half visual read"
+   },
+   {
+    "line": 80,
+    "flat": 282092,
+    "read": "(chabbaggi)yā bhikkhuniyo chabbaggiyānaṁ bhikkhūnaṁ vosāsantiyo… idha sūpaṁ… odanaṁ detha",
+    "canon": "Pd2 nidāna §557",
+    "method": "visual read"
+   },
+   {
+    "line": 88,
+    "flat": 282551,
+    "read": "upasampannāya upasampannasaññī vosāsantiyā…",
+    "canon": "§560 (unique phrase)",
+    "method": "visual read, unique"
+   }
+  ],
+  "divergences": [
+   {
+    "lines": "17-45",
+    "note": "segment rates 216/98 chars-per-line — stone writes peyyāla (…pe…) formulas in full where CSCD abbreviates; alignment interpolation locally distorted, absorbed by anchors"
+   },
+   {
+    "lines": "66-80",
+    "witness_line": 73,
+    "witness_read": "…(paṭig)gahetvā khādati vā bhuñjati vā, āpatti pāṭidesanīyassa | … khādanīyaṁ vā bhojanīyaṁ vā khādissāmi bhuñjissāmī'ti paṭiggaṇhāti, āpa(tti)… | …(upa)nikkhipitvā deti antarārāme…",
+    "note": "one stone line spans ~350-500 CSCD chars of §555-556 — the stone ABBREVIATES the permutation series CSCD writes in full; no anchor set; lines 67-79 mapping approximate; full transcription needed for exact fidelity"
+   }
+  ]
+ },
+ "0087": {
+  "book": "vin02m1 (Bhikkhunīvibhaṅga)",
+  "printed": "88",
+  "anchors": [
+   {
+    "line": 3,
+    "flat": 457487,
+    "read": "sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme … dve ekamañce tuvaṭṭenti",
+    "canon": "bi-Pc31 nidāna",
+    "method": "visual read"
+   },
+   {
+    "line": 8,
+    "flat": 458262,
+    "read": "…āpatti pācittiyassa | vuṭṭhahitvā punappunaṁ…",
+    "canon": "bi-Pc31 permutations",
+    "method": "strip read, unique"
+   },
+   {
+    "line": 13,
+    "flat": 459059,
+    "read": "…appasannānaṁ vā pasādāya …pe… evañca pana bhikkhuniyo imaṁ sikkhāpadaṁ…",
+    "canon": "bi-Pc32 promulgation",
+    "method": "strip read"
+   },
+   {
+    "line": 23,
+    "flat": 460506,
+    "read": "saccaṁ kira … thullanandā … bhaddāya kāpilāniyā sañcicca aphāsuṁ karotī'ti",
+    "canon": "bi-Pc33",
+    "method": "strip read"
+   },
+   {
+    "line": 33,
+    "flat": 462043,
+    "read": "…karotī'ti saccaṁ bhagavā'ti vigarahi…",
+    "canon": "bi-Pc34 rebuke",
+    "method": "strip read"
+   },
+   {
+    "line": 38,
+    "flat": 462839,
+    "read": "…viharati jetavane anāthapiṇḍikassa ārāme | tena kho…",
+    "canon": "bi-Pc35 nidāna",
+    "method": "strip read"
+   },
+   {
+    "line": 44,
+    "flat": 463703,
+    "read": "(upassa)yaṁ datvā kupitā anattamanā nikkaḍḍhissatī'ti …pe… saccaṁ kira thullanandā",
+    "canon": "bi-Pc35 complaint",
+    "method": "visual read"
+   },
+   {
+    "line": 54,
+    "flat": 465265,
+    "read": "(a)lajjiniṁ nikkaḍḍhati … tassā parikkhāraṁ … ummatti(kaṁ)",
+    "canon": "§954 anāpatti",
+    "method": "strip read; +32 vs prediction"
+   },
+   {
+    "line": 59,
+    "flat": 466050,
+    "read": "(bhaga)vā'ti vigarahi … kathañhi nāma caṇḍakāḷī bhikkhunī saṁsaṭṭhā viharissati",
+    "canon": "bi-Pc36 rebuke",
+    "method": "strip read, 4 candidates resolved by kathañhi context"
+   },
+   {
+    "line": 65,
+    "flat": 466930,
+    "read": "(saṅgho va)ṇṇetī'ti | dutiyampi vattabbā tatiyampi vattabbā sace paṭinissajjati iccetaṁ kusalaṁ",
+    "canon": "bi-Pc36 samanubhāsanā (1st of 2 identical — chosen by rate consistency)",
+    "method": "visual read"
+   },
+   {
+    "line": 75,
+    "flat": 468397,
+    "read": "(sikkhā)padaṁ || tena samayena buddho bhagavā sāvatthiyaṁ…",
+    "canon": "bi-Pc37 opening",
+    "method": "strip read, 2 candidates resolved by L80 consistency"
+   },
+   {
+    "line": 80,
+    "flat": 469172,
+    "read": "…magge corānaṁ niviṭṭhokāso dissati bhuttokāso dissati…",
+    "canon": "bi-Pc37 sāsaṅka definition",
+    "method": "strip read"
+   },
+   {
+    "line": 86,
+    "flat": 470070,
+    "read": "…(sāsaṅka)sammate sappaṭibhaye asatthikā cārikaṁ… uddisantu | yā pana bhikkhunī tiroraṭṭhe",
+    "canon": "bi-Pc38 rule",
+    "method": "visual read"
+   }
+  ],
+  "divergences": [
+   {
+    "lines": "all",
+    "note": "segment rates 149-155 chars/line throughout — stone matches CSCD structure 1:1 on this page; best-aligned page"
+   }
+  ]
+ },
+ "0109": {
+  "book": "vin02m2 (Mahāvagga, Uposathakkhandhaka)",
+  "printed": "110",
+  "anchors": [
+   {
+    "line": 2,
+    "flat": 192832,
+    "read": "bhikkhave bhūmiyā nisinnā asammatāya vā yato pātimokkhaṁ suṇāti",
+    "canon": "uposatha seats",
+    "method": "visual read"
+   },
+   {
+    "line": 8,
+    "flat": 193574,
+    "read": "…vikāle … bhagavato etamatthaṁ ārocesuṁ anujānāmi…",
+    "canon": "",
+    "method": "strip read, unique"
+   },
+   {
+    "line": 12,
+    "flat": 194129,
+    "read": "…āpatti dukkaṭassā'ti | tena kho pana samayena āyasmā mahākassapo",
+    "canon": "Mahākassapa river story (pink-underlined on stone)",
+    "method": "strip read"
+   },
+   {
+    "line": 18,
+    "flat": 195032,
+    "read": "(ticīvare)na avippavāsasammuti…",
+    "canon": "robe non-separation sīmā",
+    "method": "strip read"
+   },
+   {
+    "line": 23,
+    "flat": 195863,
+    "read": "(gā)mūpacārañca | yassāyasmato khamati… ticīvarena avippavāsāya",
+    "canon": "sīmā kammavācā",
+    "method": "visual read; initial nadī misread corrected"
+   },
+   {
+    "line": 33,
+    "flat": 197330,
+    "read": "bhikkhave araññe… sattabbhantarā",
+    "canon": "forest sīmā default",
+    "method": "strip read, unique"
+   },
+   {
+    "line": 44,
+    "flat": 199159,
+    "read": "(pāti)mokkhuddesā nidānaṁ uddisitvā… ayaṁ paṭhamo pātimokkhuddeso",
+    "canon": "five recitation methods",
+    "method": "visual read"
+   },
+   {
+    "line": 54,
+    "flat": 200805,
+    "read": "(saṅghama)jjhe asammatā vinayaṁ pucchanti | bhagavato…",
+    "canon": "§149 pucchā",
+    "method": "strip read"
+   },
+   {
+    "line": 59,
+    "flat": 201689,
+    "read": "(saṅghamajjh)e asammatā vinayaṁ vissajjenti…",
+    "canon": "§151 vissajjanā",
+    "method": "strip read"
+   },
+   {
+    "line": 65,
+    "flat": 202527,
+    "read": "(vi)nayaṁ vissajjetun'ti | 81 codanākathā | tena kho pana samayena chabbaggiyā… anokāsakataṁ bhikkhuṁ āpattiyā codenti",
+    "canon": "§153 codanā",
+    "method": "visual read"
+   },
+   {
+    "line": 75,
+    "flat": 204178,
+    "read": "…tena kho pana samayena āyasmā udāyī saṅghassa pātimokkhuddesako hoti kākassarako",
+    "canon": "crow-voiced Udāyī",
+    "method": "strip read"
+   },
+   {
+    "line": 79,
+    "flat": 204866,
+    "read": "(pātimokkhuddesaka)-ajjhesanādi | atha kho bhagavā rājagahe…",
+    "canon": "§155 section heading",
+    "method": "strip read; initially misassigned to line 80, corrected by rate consistency"
+   },
+   {
+    "line": 81,
+    "flat": 205162,
+    "read": "atha kho tesaṁ bhikkhūnaṁ etadahosi bhagavatā paññattaṁ theradhikaṁ pātimokkhan'ti ayañca amhākaṁ thero bālo abyatto…",
+    "canon": "§157",
+    "method": "witness read (full line, both halves)"
+   },
+   {
+    "line": 82,
+    "flat": 205315,
+    "read": "(pātimokkhu)ddesaṁ vā | kathaṁ nu kho amhehi paṭipajjitabban'ti… anujānāmi bhikkhave yo tattha bhikkhu byatto paṭibalo tassādheyyaṁ pātimokkhan'ti | tena kho…",
+    "canon": "§157 resolution",
+    "method": "witness read (full line); EXPOSED that the original line-86 anchor had locked onto the wrong sambahulā-formula repetition (~1000 chars early)"
+   },
+   {
+    "line": 86,
+    "flat": 205910,
+    "read": "…(tadahuposathe) sambahulā bhikkhū viharanti bālā abyattā (2nd instance, narrative §158 — not the idha-pana hypothetical)",
+    "canon": "§158",
+    "method": "visual read + rate consistency after L81/L82 correction"
+   }
+  ],
+  "divergences": [
+   {
+    "lines": "none confirmed",
+    "note": "apparent expansion zone at lines 81-85 dissolved once the misanchored line 86 was corrected — full-line witness reads of 81 & 82 correlate 1:1 with CSCD at ~150 chars/line"
+   }
+  ]
+ }
+}
