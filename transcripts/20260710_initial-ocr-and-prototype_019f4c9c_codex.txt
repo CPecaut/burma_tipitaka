@@ -1,0 +1,112 @@
+# Session — 2026-07-10 15:19
+Origin: codex
+Session ID: 019f4c9c-70c0-76f2-b382-8a81f9a0c95f
+CWD: [project root]
+Export note: Automatically supplied environment/plugin context was removed; absolute local paths were normalized for public release.
+
+---
+
+User:
+assess and test the legibility for ocr and then translation of these stone rubbings -- locate online digital correlate texts if extant for verification -- create a plan too for side by side view with transcription for translation and annotation viewer -- create a single page example of transcription/translation as feasible prototype image
+
+Codex:
+I’ll first inventory the rubbing images and inspect representative pages at full resolution. I’m using the image-generation skill only for the requested prototype image; the OCR assessment and textual verification will be grounded in the actual scans and online correlates.
+
+The corpus contains 232 sequential JPEGs plus a ZIP archive. I’m sampling across the full sequence—including opening, middle, and late plates—and checking dimensions, contrast, blur, skew, and whether the script is Burmese-script Pali or another layer of catalog/colophon text.
+
+The most promising correlate is the Kuthodaw Piṭaka Digital Library: it exposes the canon by work and was explicitly created to pair high-resolution stela images with Roman-script transcription. I’m now testing a Burmese OCR model on these scans and comparing its behavior against that project’s text structure; this will distinguish “visually readable to a scholar” from “machine-readable without heavy correction.”
+
+User:
+came with book images
+
+Dear Uncle,
+
+Below is the link of our Tipitaka digitized book - Vinaya Pitaka (ဝိနည်းပိဋကတ်)
+ပိဋက သုံးပုံ ဖြစ်တဲ့ ဝိနည်းပိဋကတ်၊ အဘိဓမ္မာပိဋကတ်၊ သုတ္တန္တပိဋကတ် မှ ဝိနည်းပိဋကတ် ဖြစ်ပါတယ်
+ It is the lithographic copies of Tipitaka Stone Slabs located at the Kuthodaw Pagoda at the base of Mandalay Hill. 
+
+Commissioned by King Mindon in 1857, it consists of 729 marble slabs. Each slab is inscribed with a page of the Tipitaka (the Theravada Buddhist canon) on both sides and housed in its own individual white stupa. 
+
+The original book was published in 1928 (Myanmar Year 1290) by print reproduction created using lithography.
+
+Thanks and regards.
+Ko Aung Maw
+
+Codex:
+That provenance resolves the corpus: this is a 1928 lithographic facsimile of the Kuthodaw Vinaya stones, not photographs of weathered marble. That substantially improves scholarly readability, but the dense 80–100-line plates still expose a serious OCR segmentation problem. I’ll treat the 1928 images as the witness, and the live Kuthodaw digital edition plus Chaṭṭha Saṅgāyana/VRI and SuttaCentral as verification layers—not as silent replacements.
+
+For the prototype I’ll use one securely identifiable passage from the top of scan 0010: Bhikkhu Pācittiya 6. The Roman Pāli and English will come from SuttaCentral’s segmented Vinaya data; the image remains the primary witness, and the panel will visibly flag OCR as provisional. The image-generation skill is now shaping this into a research-viewer mockup rather than asserting a finished critical edition.
+
+The prototype is rendering. Separately, the OCR pilot already shows the expected failure mode: it recognizes many Burmese/Pāli glyph clusters but merges words and corrupts stacked diacritics, so raw output is unsuitable for translation. The viable route is line segmentation plus correlate-assisted transcription and human review, not direct OCR-to-English.
+
+The deterministic prototype is now accurate at the text level (unlike the generative concept, which introduced diacritic errors). It uses the real scan, the verified Pāli segment, and the published English translation. I’m doing the final visual check and archiving both the editable HTML and PNG.
+
+The corpus is feasible for a correlate-assisted edition, but not for direct OCR-to-translation.
+
+Key findings:
+
+- 232 JPEGs: 228 text pages, two covers, two blanks.
+- Human specialist legibility with zoom: roughly 7/10.
+- Tesseract Burmese OCR on scan 0010 detected a plausible 89 lines, but mean confidence was only 18.5/100; 94.3% of units scored below 50.
+- The volume is Pācittiya Pāḷi. Scan 0010 contains Bhikkhu Pācittiya 6.
+- Raw OCR should be used only for matching against known text, never as translation input.
+
+The best correlates are the [Kuthodaw Piṭaka Digital Library’s Pācittiya index](https://kuthodawpitaka.org/pacittiya/), which maps the work to individual slabs; the [VRI Chaṭṭha Saṅgāyana corpus](https://www.tipitaka.org/); and [SuttaCentral’s segmented Vinaya](https://suttacentral.net/pli-tv-bu-vb-pc6/en/brahmali). The [recension study by Wiles et al.](https://hasp.ub.uni-heidelberg.de/journals/jpts/article/view/27893) confirms that these are correlates rather than interchangeable replacements for the Kuthodaw witness.
+
+Deliverables:
+
+- [Full assessment and implementation plan]([project root]/ASSESSMENT_AND_PLAN.md)
+- [Editable viewer prototype]([project root]/prototype/kuthodaw-vinaya-reader.html)
+- [Prototype PNG]([project root]/prototype/kuthodaw-vinaya-reader-prototype-final.png)
+- [OCR test output]([project root]/analysis/ocr-test/page0010-psm6.txt)
+
+![Kuthodaw Vinaya transcription and translation prototype]([project root]/prototype/kuthodaw-vinaya-reader-prototype-final.png)
+
+The final image is also archived at `[local image archive]`.
+
+Built-in image generation supplied the initial visual direction with a three-panel charcoal-and-amber scholarly reader prompt. I then rebuilt the final prototype deterministically in HTML so the Pāli, translation, and actual scan remain accurate.
+
+User:
+make the prototype more realistic to have the box outline a specific complete line, not an arbitrary box, and ensure teh ocr o the selected box matches teh transcription and english and the original known source
+
+Codex:
+I’ll anchor the selection to one actual full line in scan 0010, using the OCR line coordinates and the known Pācittiya 6 wording. Then I’ll make the selected-line OCR, corrected Pāli, and English three explicitly distinct but aligned layers so the interface does not imply that noisy OCR was already perfect.
+
+The target is the first full text line beneath page number 11. Its image-space bounds are approximately `x=190–1175, y=130–170` on the 1414×1842 scan. I’m changing the overlay so it is attached to the image coordinate system itself, which keeps it on that line at any zoom or viewport size.
+
+The revised selection now maps exactly back to the source pixels: the browser renders a 985×40-pixel source box scaled to the page, and the recovered coordinates remain `190,130,985,40`. The associated record is explicitly linked to canonical segment `pli-tv-bu-vb-pc6:1.51.1`; the English is a translation of only that selected rule line.
+
+Updated. The selection is now tied to the complete first text line at source coordinates `190,130,985,40`, so it remains accurate at any display scale.
+
+The viewer now explicitly aligns:
+
+- Selected scan line
+- Correlate-assisted Roman Pāli
+- English translation of that line only
+- Canonical source `pli-tv-bu-vb-pc6:1.51.1`
+- OCR confidence and verification status
+
+[Open editable prototype]([project root]/prototype/kuthodaw-vinaya-reader.html) · [Open PNG]([project root]/prototype/kuthodaw-vinaya-reader-prototype-final.png)
+
+![Line-aligned Kuthodaw reader prototype]([project root]/prototype/kuthodaw-vinaya-reader-prototype-final.png)
+
+The revised image is also archived at `[local image archive]`.
+
+User:
+remove boring technical details, and instead focus only on passage itself with glossary and dharma exegesis of passage and terms
+
+Codex:
+I’ll keep the precise line selection, but replace confidence scores, bounding boxes, and verification cards with a reader-facing treatment: the Pāli rule, a clean translation, a word-by-word glossary, and a concise Vinaya/Dharma interpretation grounded in the rule’s own definitions.
+
+The technical audit language is gone from the reading view. The selected line now leads directly into the passage, its six key expressions, and a four-part interpretation centered on restraint, situational clarity, confession, and communal trust.
+
+Updated to focus entirely on the passage, including:
+
+- Selected facsimile line
+- Pāli and English translation
+- Six-term glossary
+- Dharma exegesis on restraint, privacy, confession, and communal trust
+
+[Open editable prototype]([project root]/prototype/kuthodaw-vinaya-reader.html) · [Open PNG]([project root]/prototype/kuthodaw-vinaya-reader-passage-focused.png)
+
+![Passage-focused Kuthodaw reader]([project root]/prototype/kuthodaw-vinaya-reader-passage-focused.png)

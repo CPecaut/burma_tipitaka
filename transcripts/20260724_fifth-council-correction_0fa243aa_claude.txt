@@ -1,0 +1,51 @@
+# Session — 2026-07-24 05:58
+Origin: claude
+Session ID: 0fa243aa-b821-4035-9db6-bd7200ae4182
+Export note: Converted from Claude Code JSONL; absolute local paths are normalized for public release.
+
+---
+
+User:
+read -- Conversation exported to: [workspace]/blocks.txt -- the correct text to use is actually the first council, not the sixth -- plan how to correct and check correction using that edition, along with building a method for manual review of the 3 plates - that will have the text version on the left, and the image cut out on the right
+
+User:
+[Request interrupted by user]
+
+User:
+https://kuthodawpitaka.org/
+
+Claude:
+I'll read the exported conversation first to understand the context.
+
+The fetch summarizer may be missing embedded content. Let me pull the raw HTML directly.
+
+Playwright is available. I'll scrape the full 017a PDF preview with a headless browser to learn what the KPDL edition contains beyond the facsimile page.
+
+User:
+[Request interrupted by user]
+
+User:
+our image files are better -- what we need to locate is the burmese text of the first council to better correlate the stone images
+
+Claude:
+Let me verify it renders correctly with a headless screenshot:
+
+The review tool is open in your browser. Here's where things landed:
+
+## The "first council" question, resolved
+The text on the stones (and therefore on your 1928 lithograph) is the **Fifth Council recension** (Mindon's Mandalay council, 1871; carved 1860–68) — there is no written First Council text, and what we correlated against was the **Sixth Council** CSCD (1954–56). The catch: **no machine-readable Fifth Council text is published anywhere.** The Sitagu/READ Workbench transliteration of the stones exists but is unreleased (JPTS 34, 2021, documents it). So the correction strategy is anchors + witness reads, not a wholesale text swap.
+
+## What kuthodawpitaka.org actually gives us
+You were right that our images are better — KPDL's per-slab PDFs are single-page photos. But two things there are gold:
+1. **Line-numbered facsimiles** of every slab face (an independent witness of the same stone), and
+2. **Contents concordances** giving `CS page / slab face / stone line` for every rule and section — authoritative anchors.
+
+I scraped the Pācittiya and Mahāvagga concordances (the Drive embeds are view-only; I captured the page images via headless Chrome) and verified them against our data. Face identifications: **page 72 = stela 027a** (offset ≈ 0, our fit within ±3 lines of the stone numbers), **page 88 = 035a shifted +9 lines**, spilling into 035b, **page 110 = 051a/42 → 051b/65**. So the lithograph is line-for-line with the stone but paginates independently of face boundaries.
+
+## Built
+- `correlation/kpdl-concordance.json` — 27 stone-line anchors for the three plates, transcribed from KPDL.
+- `hires-work/build-review.py` → `prototype-hires/review-data.js` — per-line records (exact canon slice per line, overlapping sentences, anchors resolved to fitted lines).
+- **`prototype-hires/review.html`** — the manual review method: one row per physical line, canonical text left (Burmese slice + Roman/§/certainty), the lithograph line cutout right (wrapped into legible segments with a sliver of neighboring lines). Gold ⚓ badges show where KPDL says a rule starts on the stone vs where our fit puts it — red when they disagree. Verdicts ✓ match / ~ off-by-n / ✗ divergent / ? illegible plus notes, keyboard-driven (j/k, 1–4), progress counter, dark mode, zoom, and JSON export/import so your review feeds straight back into the anchor/witness files.
+- `correlation/fifth-council-correction.md` — the full correction plan: adopt concordance anchors → refit → review → witness-transcribe ✗ lines → KP-normalize display orthography (per the JPTS rules: `||la||` peyyāla practice, class nasals, i/ī variation) as a layer over CSCD, with KPDL's stone photos as tie-breaker for smudged lines. The Hanthawaddy 1900 printing (a printed Fifth Council text, scans at kbrl.gov.mm) is noted as a proxy where the stone is unreadable.
+
+One caveat: the Mahāvagga (p.110) anchors are matched by paragraph number and marked *provisional* in the UI — the Pācittiya pages' anchors are matched on rule headers and are solid. Natural next step after you've done a review pass: I refit the three pages from the concordance anchors plus your exported verdicts.

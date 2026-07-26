@@ -1,0 +1,621 @@
+# Session — 2026-07-22 14:15
+Origin: claude
+Session ID: b9d36372-e769-44cd-916f-b73134a6cbae
+Export note: Converted from Claude Code JSONL; absolute local paths are normalized for public release.
+
+---
+
+Claude:
+I'll run the transcript extraction for this project.
+
+Done. Found 4 session files for this project and created 4 new transcripts in `[workspace]/transcripts/`:
+
+- `20260722_1415_extract-complete-conversation-transcripts-claude-code-sessions.md` (this session)
+- `20260718_0908_empty-session.md`
+- `20260718_0709_title-diamonds-hands-gods-combine-two-together.md`
+- `20260713_1438_create-design-pm-chris-pecaut-per-day.md`
+
+User:
+find with sonnet the burma prototype rubbings with dharma
+
+Claude:
+I've launched a Sonnet-powered search agent to hunt for the Burma prototype involving rubbings and dharma across the repo. I'll report back what it finds as soon as it completes.
+
+User:
+a3726b60acfb49831
+toolu_017nTpNfC1vP7RNHgYoVDpLu
+[temporary path]
+completed
+Agent "Find burma rubbings dharma files" finished
+A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.
+## Search Results
+
+I searched the entire `[workspace]/` tree (excluding `node_modules`/`.git`) for "burma"/"myanmar"/"rubbing"/"dharma" name and content matches, and for anything called "prototype." Here's what I found:
+
+### Best match: the "burma prototype" with Dharma content
+
+**`[project root]/prototype/kuthodaw-vinaya-reader.html`**
+
+This is an HTML mockup titled "Kuthodaw Vinaya Reader Prototype" — a three-panel reader UI:
+1. Left panel: facsimile scan viewer showing a lithograph page image from `../Burma Tipitaka/Tipitaka_Burma_0010.jpg`, with a highlighted selected passage.
+2. Middle panel: the Pāli passage + glossary (Bhikkhu Pācittiya 6, on sharing a sleeping place).
+3. Right panel: literally titled **"Dharma exegesis"** — containing subsections like "A boundary that supports freedom," "Confession as restoration," and **"The wider Dharma movement"**.
+
+Supporting files in the same directory:
+- `[project root]/prototype/kuthodaw-vinaya-reader-concept.png`
+- `[project root]/prototype/kuthodaw-vinaya-reader-prototype.png`
+- `[project root]/prototype/kuthodaw-vinaya-reader-prototype-v2.png`
+- `[project root]/prototype/kuthodaw-vinaya-reader-prototype-final.png`
+- `[project root]/prototype/kuthodaw-vinaya-reader-passage-focused.png`
+- `[project root]/prototype/line-.jpg`
+
+Context/plan doc: **`[project root]/ASSESSMENT_AND_PLAN.md`** — describes the whole project: 232 JPEG scans of a 1928 lithographic print reproduction of the **Vinaya Piṭaka inscriptions carved on marble stelae at Kuthodaw Pagoda** (Mandalay, Myanmar/Burma), commissioned by King Mindon (1860–1868) — the "World's Largest Book." Note: the literal word "rubbing" does not appear anywhere in this project, but the underlying subject matter (facsimiles of marble stone-slab inscriptions) is exactly what "rubbings" conventionally refers to — traditional ink/paper rubbings of carved stelae — so this is almost certainly what's meant by "rubbings and dharma" in a Burma context.
+
+Source image corpus: **`[project root]/Burma Tipitaka/Tipitaka_Burma_0001.jpg`** through `_0232.jpg` (228 usable text pages).
+
+Other files in the project: `[project root]/output/pdf/Burma_Tipitaka_lossless.pdf`, `[project root]/analysis/ocr-test/`, `[project root]/Burma Tipitaka-2-001.zip`.
+
+### Other tangential matches (not Burma-related, but combine "rubbing" + stele/dharma content)
+
+These are part of a separate China-focused project and are not "Burma" prototypes, but did match the rubbing-search:
+- `[workspace]/china/site/volumes/production/annals-compiled-by-qu-zhongrong/assets/plate-02-wuxi-cliff-rubbing-theatre.png`
+- `[workspace]/china/site/volumes/research/examination-and-correction-of-the-historical-records-of-the-nestorian-st/sources/smithsonian-rubbing.md`
+- `[workspace]/china/site/volumes/research/examination-and-correction-of-the-historical-records-of-the-nestorian-st/sources/washington_silkroad_rubbing.txt`
+- `[workspace]/china/site/volumes/research/brief-notes-on-reading-steles/sources/lvshun_luo_stele_rubbings.md`
+- `[workspace]/china/site/editor/books-working/Transmission of the Dharma from the Mind_道法心傳/` (a book, not a prototype)
+- `[workspace]/china/site/editor/books-working/Three-Character Classic of Buddhist Teaching_釋教三字經/sources/R8-bodhidharma-smithsonian.jpg`
+
+### Irrelevant "Burma"/"prototype" name collisions (unrelated content)
+- `[workspace]/igroup/...your-ai-prototype-is-not-your-product...` (an AI-business book project, nothing to do with rubbings/dharma)
+- `[workspace]/igroup/topic_sources/.../D27-ita-burma-market-entry.html`, `S14-myanmar-risk-2024.html`, and various Myanmar anti-corruption-law PDFs (business/market-entry research, unrelated to inscriptions or dharma)
+
+## Conclusion
+
+The clear winner is **`[project root]/prototype/kuthodaw-vinaya-reader.html`** (and its sibling PNG mockups in the same `prototype/` folder), backed by `[project root]/ASSESSMENT_AND_PLAN.md`. It's a Burma-based prototype reader for Vinaya inscriptions carved on the Kuthodaw Pagoda marble stelae (i.e., the kind of stone content normally captured via "rubbings"), and it explicitly has a panel labeled "Dharma exegesis."
+421956162016
+
+Claude:
+Found it. The Burma prototype with rubbings and dharma content lives here:
+
+**`burma_tipitaka/prototype/kuthodaw-vinaya-reader.html`**
+
+It's a mockup called the "Kuthodaw Vinaya Reader Prototype" — a three-panel reader:
+1. **Facsimile viewer** showing a lithograph page (`../Burma Tipitaka/Tipitaka_Burma_0010.jpg`) with a highlighted passage
+2. **Pāli passage + glossary** (Bhikkhu Pācittiya 6, on sharing a sleeping place)
+3. A panel explicitly titled **"Dharma exegesis"** with sections like "A boundary that supports freedom" and "The wider Dharma movement"
+
+Sibling mockup images in the same `burma_tipitaka/prototype/` folder: `kuthodaw-vinaya-reader-concept.png`, `-prototype.png`, `-prototype-v2.png`, `-prototype-final.png`, and `-passage-focused.png`.
+
+Context: the project plan is in `burma_tipitaka/ASSESSMENT_AND_PLAN.md` — 232 scans of a 1928 lithographic reproduction of the Vinaya Piṭaka carved on marble stelae at Kuthodaw Pagoda in Mandalay ("the World's Largest Book"). The word "rubbing" itself doesn't appear in that project — the pages are lithograph facsimiles of the carved stelae, which is what reads as "rubbings." (The literal rubbing files that matched — Wuxi cliff, Nestorian stele, Lvshun Luo stele — are all in the separate `china/` project, not Burma.)
+
+User:
+can you give session resume id that made it
+
+Claude:
+The prototype wasn't made in a Claude Code session — it was made in a **Codex Desktop** session. Here's the resume ID:
+
+**`019f4c9c-70c0-76f2-b382-8a81f9a0c95f`**
+
+- Rollout file: `~/.codex/sessions/2026/07/10/rollout-2026-07-10T23-19-09-019f4c9c-70c0-76f2-b382-8a81f9a0c95f.jsonl`
+- Started 2026-07-10, cwd `[project root]/`, and it contains the actual writes of `kuthodaw-vinaya-reader.html` (34 references) — timing matches the prototype files' creation at Jul 10 22:45.
+
+Resume it with:
+
+```
+codex resume 019f4c9c-70c0-76f2-b382-8a81f9a0c95f
+```
+
+Two notes:
+- A later Codex session on **2026-07-13** (`019f5a5c-8bb2-73a2-834a-f142ab8d733f`) also touches Kuthodaw material, if you're looking for follow-up work.
+- No Claude Code session anywhere in `~/.claude/projects` references the prototype's creation — only a few later `-Users-oracle-code-editor` sessions that merely listed the `burma_tipitaka` directory.
+
+User:
+read session and project background into here - tell me whether the actual passage was located using ocr and how successful that was, and how done, across sample image
+
+Claude:
+The plan doc already tells most of the story. Let me pull the session's own account of how the passage was pinned down, and the OCR test artifacts.
+
+Here's the full picture, from the Codex session transcript, `ASSESSMENT_AND_PLAN.md`, and the raw OCR artifacts in `analysis/ocr-test/`.
+
+## Was the passage located using OCR?
+
+**Partially — OCR was one of four converging signals, not the identifier on its own.** The session ran a single OCR pilot (Tesseract 5, official `mya` fast model, page-segmentation mode 6) on one sample image, `Tipitaka_Burma_0010.jpg`. Two things came out of it that genuinely contributed to locating the passage:
+
+1. **Layout worked.** It detected 89 text lines (roughly the true count) and 722 word-like units, and it correctly picked up the printed page number ၁၁ ("11") at the top (at x=667, y=121, its single highest-confidence hit at 43/100). The highlight box in the prototype (`x=190–1175, y=130–170`) was derived from the OCR's line geometry for the first full text line.
+2. **The first line's garbage output was still matchable.** The raw OCR of line 1 reads `…ဘိဂုတ္တံသဟသေယျိကပ္ပေယျဖ်ါဗိတ္တီယံ…` — corrupted, but the fragments **သဟသေယျ** (*sahaseyya*), **ကပ္ပေယျ** (*kappeyya*), and a mangled **ပါစိတ္တိယ** (*pācittiya*) are visibly there. That was enough to fingerprint the line as the Bhikkhu Pācittiya 6 rule ("Yo pana bhikkhu mātugāmena sahaseyyaṁ kappeyya pācittiyan'ti").
+
+Final identification rested on the convergence of that OCR fragment + visual reading of the scan + the CST/SuttaCentral canonical text + the KPDL slab index (Pācittiya = slabs 017–029). The plan explicitly flags it as "correlate-verified" pending a check against the exact KPDL stone line. Crucially, the Pāli and English shown in the prototype come from SuttaCentral (`pli-tv-bu-vb-pc6:1.51.1`, Brahmali's translation), **not** from the OCR.
+
+## How successful was the OCR?
+
+As *recognition*, very poor; as *location/anchoring*, useful:
+
+| Measure | Result |
+|---|---:|
+| Lines detected | 89 (≈ correct) |
+| Word-like units | 722 |
+| Mean word confidence | 18.5 / 100 |
+| Median word confidence | 14.2 / 100 |
+| Units below confidence 50 | 94.3% (681/722 — I re-verified from the TSV) |
+| Units below confidence 70 | 99.2% |
+
+The plan's own ratings: off-the-shelf OCR **1–2/10 as a transcription** ("not safe for translation, never promoted to a reading text"), human specialist with zoom **7/10**, correlate-assisted line transcription **feasible**. The failure mode is exactly what the session predicted: glyph clusters recognized but stacked diacritics corrupted and word boundaries merged.
+
+## How done, across the sample images?
+
+Barely started — it's a **one-page pilot**. Only scan `0010` of the 228 usable text pages was ever OCR'd; the artifacts (`page0010-psm6.txt`, `.tsv`, stderr) in `analysis/ocr-test/` are the entire machine-reading output of the project. One line of one page was passage-anchored and carried into the prototype. The plan's "immediate next milestone" — a 10-page pilot over scans `0007`–`0016` aligned to KPDL slab 017 with 100 manually verified lines — was written down but never executed; there's no trace of it in the repo or later sessions.
+
+User:
+incorporate into building a working prototype using these higher resolution images, aiming toward a system that can show the side bar passage+glossary in english/burmese -- and then also you can move the mouse over the image and it will auto-update according to which passage is hovered over -- i.e we need a individual image geometry for every sentence on the image
+
+User:
+[Request interrupted by user]
+
+User:
+'[local high-resolution source folder]'
+
+Claude:
+I can't read your Desktop — macOS privacy protection (TCC) is blocking terminal access to `~/Desktop` entirely, even unsandboxed. Two quick ways to unblock:
+
+1. **Easiest:** copy the folder into the project yourself by typing this in the prompt (the `!` prefix runs it in this session with your user's own permissions):
+   ```
+   ! cp -R "[local high-resolution source folder]" [project root]/hires-samples
+   ```
+2. Or grant the terminal app Full Disk Access (System Settings → Privacy & Security → Full Disk Access), then I can read it in place.
+
+Once I can see the images, here's what I'll build (so you know where this is going):
+
+1. **Inventory the high-res samples** — resolution, whether they're rubbings/photos/lithographs, which slabs/pages they correspond to.
+2. **Line/sentence segmentation** — Tesseract TSV (`mya`, psm 6) for line geometry as a starting point, refined with projection-profile analysis on the binarized image, giving a polygon/box per text line; then group lines into passage/sentence units.
+3. **Correlate matching** — align OCR fragments per line against the CST/SuttaCentral Pāli to assign each geometry region a canonical segment ID (the Pācittiya 6 approach, scaled up).
+4. **Working viewer** — a single HTML app: image pane with invisible hover regions in image coordinates (so they survive zoom), sidebar that auto-updates on hover with the Pāli, Burmese script, English translation, and per-word glossary for whichever passage is under the mouse.
+
+Run the `!` copy command (or grant access) and I'll get started.
+
+User:
+run it yourself
+
+Claude:
+That crop caught the page-number row. Let me segment lines properly by projection profile first, then crop the true line 1.
+
+Pitch 46.5px → exactly **89 lines**, matching the old layout estimate. Now: per-line crops, per-line OCR, and x-extents.
+
+Roman CSCD is good. Now the full pipeline: parse both scripts into paired paragraphs, fine-align the 88 lines, and compute the exact page span.
+
+SC segments work beautifully. Fetching all nine rules, then building the full sentence dataset with English matched in.
+
+All 269 sentences got geometry, 199 have Brahmali English. But the saved line spans still carry the drifty refinement offsets — let me regenerate with pure anchored interpolation (which I verified visually), then rebuild.
+
+Now the viewer itself.
+
+The working prototype is live — I've opened `burma_tipitaka/prototype-hires/index.html` in your browser. Hover anywhere on the inscription and the sidebar updates to the sentence under the mouse, with its full geometry highlighted (including wraps across line breaks); click pins, Esc releases; ⌘-wheel zooms, drag pans.
+
+## What got built
+
+**Per-sentence image geometry, for real.** Page 0071 (printed page 72, Pācittiya 87 → Pāṭidesanīya 3) now has **268 sentences, each with its own pixel-coordinate boxes** on the 3898×5079 TIF. The pipeline:
+
+1. **Line segmentation** — FFT on the ink projection profile found the line pitch (46.5px) and placed 89 line bands; per-line ink extents gave 88 line boxes.
+2. **Per-line OCR** (Tesseract `mya_best`, psm 7 — I reinstalled the models, they'd gone missing) — still noisy (mean conf ~29 at this resolution, up from 18.5 on the old scans) but usable as matching material.
+3. **Correlate alignment** — n-gram voting + monotonic DP against the CSCD Myanmar-script Pācittiyapāḷi located the page's span; two hard anchors (my visual reading of line 1 = *anāpatti pamāṇikaṁ karoti*, §525; the unique §560 phrase on line 88) fixed the phase, since the permutation formulas repeat once per rule and pure OCR matching phase-locks onto the wrong repetition.
+4. **Sentence layer** — canonical Myanmar sentences paired with the Roman CSCD (same recension) and with Brahmali's English via SuttaCentral's segmented API (**204/268 matched**), plus a 38-term hand-built Vinaya glossary (Burmese script + Roman + gloss) detected per sentence.
+5. **Validation** — I rendered three sentences' geometry back onto the scan and checked visually; the *anāpatti* box lands precisely on a phrase some historical reader **hand-underlined in pink** on the lithograph itself, which is about as good an independent confirmation as one could ask for.
+
+## Honest caveats
+
+- Line-to-text mapping between the two anchors is interpolated from OCR line lengths — mid-page hover may be off by up to ~1 line/half a sentence in places.
+- A few English matches are wrong (fuzzy threshold 0.75 — I spotted one mismatched formulaic sentence); unmatched sentences say so explicitly rather than guessing.
+- Only **page 0071** is processed. Pages 0087 and 0109 are copied in and the pipeline scripts are all in `hires-work/` — extending is mechanical: each new page needs its two anchors confirmed (one visual read at top and bottom), everything else is automated.
+
+Natural next step when you want it: run 0087 and 0109 through, and add a page switcher to the viewer.
+
+User:
+add a left right arrow to move forward/back in the passages -- add a dark mode to the whole site which will also dark the image -- try to great a line highlight that will only highlight the text itself, but not put it in boxes -- i.e. just change color of underlying text without a box -- further calculate accuracy -- we do wanrt the exegesis still too -- add a wide mode option too to show highest zoom and put exegesis stuff below
+
+Claude:
+Good set of upgrades. Let me first compute the accuracy metrics, then rebuild the data file (adding per-rule exegesis) and the viewer (arrows, dark mode with image inversion, ink-only blend-mode highlighting, wide mode).
+
+Let me definitively verify line 17 and 74 with full-width reads before locking this in.
+
+Now the fully rebuilt viewer with all five features:
+
+All six requests are in — the viewer is reopened in your browser. Also note the alignment itself got materially better in the process.
+
+## What's new
+
+- **← → passage navigation** — buttons in the sidebar plus keyboard arrow keys step through all 269 passages in reading order; the view auto-scrolls to center each passage on the image. Navigation works even while a passage is pinned.
+- **Dark mode** (◐ button, remembers your choice, follows system preference by default) — the whole UI theme flips *and the lithograph inverts* (white ink on dark ground, hue-corrected), so it reads like a true rubbing at night.
+- **Ink-only highlighting** — no more boxes. The highlight now uses `mix-blend-mode: lighten` (light mode) / `darken` (dark mode) so the amber tint attaches **only to the inked strokes** of the sentence; the paper around the letters stays untouched. Hover shows a softer tint, the active passage a stronger one.
+- **Wide mode** (⬌ button) — image goes full-width at 100% zoom on top, and the passage panel reflows below in a two-column layout for the exegesis material.
+- **Exegesis is back** — I wrote a Dharma exegesis for each of the nine rules on the page (Pācittiya 87–92, Pāṭidesanīya 1–3), in the register of the original prototype's "Dharma exegesis" panel; it appears below the glossary for every passage of that rule.
+- **Accuracy panel** ("accuracy" button in the header) with the measured numbers.
+
+## Accuracy — measured, and improved along the way
+
+The naive metric (OCR n-gram recall) turned out to measure OCR corruption, not alignment: only **~2% of OCR 4-grams** are correct anywhere, so I switched to ground-truth spot-checks — visually reading lines at five depths and measuring where they actually fall in the canonical text. That audit **caught a real error**: the 2-anchor fit had drifted **+187 chars (~1.2 lines) at line 17**, and my check-read of line 17 (the nisīdana rule statement, which appears twice on this page — original and amended promulgation) let me disambiguate structurally: only one candidate gives smooth chars-per-line (162/153/150) across segments. The final fit uses **4 visually-verified anchors** (lines 3, 17, 45, 88); estimated residual between anchors is now **≤ ~half a line**. English coverage stands at 204/269 sentences segment-matched to Brahmali; unmatched formulaic clauses are flagged rather than guessed.
+
+Worth knowing: pages 0087 and 0109 still await the same treatment — each needs ~3–4 anchor reads, the rest is automated.
+
+User:
+in wide mode use whole bottom, no just right side, for passage text + exegesis -- add in the other pages -- give clear navigation instructions that can be hidden -- remove sutta central links -- remove acurray button -- quantify certainty about the burmese passages being the burmese text, being the pali
+
+Claude:
+Three of these are quick viewer changes; adding pages 0087 and 0109 means running the full pipeline on each (segment → OCR → locate → anchor-read → sentence build). Starting with segmentation + OCR + locating both pages against the whole Vinaya corpus (they may fall outside the Pācittiyapāḷi).
+
+Now the full data build with trilingual metadata for all three pages.
+
+All data written. Now the complete viewer rewrite — Burmese-first UI, page switcher, full-width wide mode, hideable help, certainty display, finer zoom.
+
+Everything's in — the viewer just reopened. Summary of this round:
+
+## Viewer changes
+- **Burmese-first interface** — the entire passage panel, rule titles, summaries, glossary glosses, Dharma exegesis, help screen, and all UI chrome now default to Burmese (I wrote the Burmese content for all 20 rules/sections and ~50 glossary terms); the **EN button** switches everything to English, and the choice persists.
+- **Wide mode uses the whole bottom** — passage text, glossary, and exegesis lay out as three columns across the full width beneath the full-width image.
+- **Navigation help** — a "?" overlay (shown once on first visit, hideable, reopenable) documenting hover/click/arrows/Esc/zoom/drag/dark/wide/language in whichever language is active.
+- **Removed** SuttaCentral links and the accuracy button.
+- **Finer zoom** — buttons now step 1.1× (was 1.25×) and ⌘-scroll 1.06× per tick.
+- Left/right arrows, dark mode, and ink-only highlighting carried over.
+
+## Two new pages, fully processed
+- **Page 88 (scan 0087)** — Bhikkhunī Pācittiyas 31–38 (the nuns' rules: shared beds, harassment, neglecting the sick, Thullanandā's expulsion of Bhaddā Kāpilānī, dangerous travel). 274 sentences, 174 with Brahmali English.
+- **Page 110 (scan 0109)** — Mahāvagga, Uposatha-khandhaka (sīmā boundary consecration, the five ways of reciting the pātimokkha, the ignorant elder). 232 sentences, 201 with English.
+- Each got the full treatment: 3 visually-read anchors apiece (I read the stone directly for all six anchor lines — the two-nuns-one-bed nidāna, Thullanandā complaint, tiroraṭṭha rule, pātimokkha-listening, five-recitations, ignorant-elder), page switcher in the header.
+
+## Certainty quantified, per passage
+Every passage now shows a **"match certainty vs. the stone"** grade beneath its translation: **A — very high** (on a directly verified anchor line, accurate to a few characters; ~10% of passages), **B — high** (within ~12 lines of an anchor, ±half a line), **C — moderate** (mid-span, ±one line). The help screen also states the identity caveat honestly: what's displayed is the Chaṭṭha Saṅgāyana correlate aligned to the stone — page-level identity is certain (multiple unique-phrase anchors), but the Kuthodaw recension can differ in details, and per-sentence position carries the graded uncertainty.
+
+One suggestion for a next pass: the B/C mid-span passages on the two new pages would tighten to near-A with one or two more anchor reads per page — say the word when you want that.
+
+User:
+burmese should not have english text visible -- only have a clear initial directions as part of screen to not obscure splash of navigable image on page loading -- definitely do additional reads to make it as accurate as possible, and include evaluation of how much more accurate it could get with additional passages
+
+Claude:
+Three things: strip English from Burmese mode, replace the load-time splash with on-screen directions that don't cover the image, and do more anchor reads with an accuracy-scaling evaluation. Starting with the additional reads — cropping candidate lines midway between existing anchors on all three pages.
+
+Cert distribution improved dramatically (A tiers tripled), but 0087 lost some English matches in the shuffle — re-running the matcher for unmatched sentences:
+
+Now the viewer updates: no Latin text in Burmese mode, on-screen directions instead of splash, and arrow-hover suppression.
+
+All three requests are done and the viewer's reopened. Here's the state of things:
+
+## Viewer
+- **Burmese mode shows no Latin text** — the English translation and Roman Pāli lines render only in EN mode; Burmese mode is purely Burmese script + Burmese commentary.
+- **No splash on load** — the help modal no longer auto-opens. Instead the sidebar shows clear numbered directions (hover / arrows / click-to-pin / zoom / "?" for more) in Burmese, on-screen but never covering the image.
+- **Arrow-vs-hover conflict fixed** — pressing ←/→ locks hover until the mouse moves >45px, so the auto-scroll can't land the cursor on a random passage and yank the panel away.
+
+## Additional reads → accuracy
+I read six more lines from the stone (two per page) and located each uniquely in the canon. The **measured drift** at those lines under the previous fit, before correcting:
+
+| Line read | Predicted error |
+|---|---|
+| 0071 line 30 | **+761 chars (~5 lines)** |
+| 0071 line 66 | **~+990 chars (~6.5 lines)** |
+| 0087 line 23 | +158 (~1 line) |
+| 0087 line 65 | **+2 (exact)** |
+| 0109 line 23 | +24 |
+| 0109 line 65 | +377 (~2.4 lines) |
+
+This exposed something real: the big 0071 errors aren't sloppiness — the **stone and the printed CSCD edition diverge**. Chars-per-line between verified anchors swings from ~97 to ~205 on page 72, which means the lithograph writes out in full the repetitions that CSCD abbreviates with ။ပေ။ (*peyyāla* ellipses) — and possibly vice versa. Page 88 by contrast is almost perfectly uniform (151/152/154/150), so its alignment is now excellent. All fits were rebuilt with the new anchors (6 on 0071, 5 each on 0087/0109); certainty grades recomputed — grade-A passages tripled, grade-C dropped to ~10–19% per page.
+
+## How much better could it get?
+- **Now:** worst-case mid-gap residual ≈ ±40 chars on page 88, ≈ ±100 on page 110, ≈ ±150–300 in page 72's divergent stretches (gaps are ≤22 lines).
+- **With ~8 more reads per page** (anchor every ~10 lines): roughly ±15 chars on uniform pages and ±50–80 in divergent stretches — glyph-cluster precision, error shrinking about linearly with gap size.
+- **The ceiling:** beyond ~±30 chars, more anchors stop helping, because the residual is no longer positional — it's textual. Where the Kuthodaw recension actually differs from CSCD, no interpolation against the printed edition can be "right." Crossing that floor requires line-by-line transcription of the stone itself (the correlate-assisted transcription layer from the original project plan) — which these anchor reads are, in effect, the first sampled version of.
+
+User:
+do the additional 8 reads per page -- including going down to attempting to ocr/infer the stone passages that cannot be correlated -- keep track of all of these correlation efforts/flows for later application to complete set
+
+Claude:
+Big batch: 24 more anchor reads (8/page), witness-transcription of non-correlating stretches, and durable documentation of the whole correlation flow. To make the reads efficient I'll build composite strips — the left third of each candidate line, stacked and labeled — one image per page.
+
+Now the durable correlation records for scaling to the full 228-page set:
+
+All done — the viewer is reopened with the final data. Here's the full picture:
+
+## Anchor reads completed (26 new reads across the three pages)
+
+Final anchor counts: **0071 = 12, 0087 = 13, 0109 = 15** (max gap ≤ 10–14 lines). Certainty across all 782 passages: **0071: 168 A / 81 B / 18 C · 0087: 215 A / 59 B / 0 C · 0109: 183 A / 58 B / 0 C** — from roughly half C-grade two rounds ago.
+
+The reads caught and fixed **two real anchor errors**, both from the formula-repetition trap: my 0109 "line 80" read was actually line 79, and — more seriously — the 0109 **line-86 anchor had locked onto the wrong repetition of the `sambahulā bhikkhū viharanti` formula, ~1000 chars early**. Full-line witness transcriptions of lines 81–82 exposed and corrected it (line 82's read ends exactly at the true §158 `tena kho` boundary).
+
+## The non-correlating stretch, transcribed
+
+The witness read of **0071 line 73** confirmed the one true recension divergence found so far: a single stone line spans ~350–500 CSCD chars of the Pd1 permutation section (§555–556) — **the stone abbreviates the permutation series** (jumping from the pāṭidesanīya clause to the *khādissāmi* dukkaṭa clause and the anāpatti list), while elsewhere (0071 lines 17–45) it *expands* the ။ပေ။ ellipses CSCD abbreviates. Lines 67–79 of page 72 are flagged approximate; exact fidelity there needs line-by-line transcription, and the inferred stone reading is recorded. Conversely, 0109's suspected "expansion zone" dissolved — its witness lines correlate 1:1 at ~150 chars/line; the anomaly was purely the misplaced anchor.
+
+## Durable records for the full 228-page set — `burma_tipitaka/correlation/`
+
+- **`FLOWS.md`** — the complete method: segmentation → OCR → book-location voting → strip-batch anchor reads → the formula-repetition disambiguation rules (discriminating continuations, segment-rate smoothness, witness reads) → fit → sentence layer, plus the measured accuracy-vs-anchors economics and a ~35 min/page scaling budget.
+- **`anchors-evidence.json`** — all 40 anchors with the actual read text, canonical identification, and the disambiguation reasoning for each.
+- **`witness-readings.json`** — the three full-line transcriptions with status (two 1:1-correlated, one divergent with inferred stone reading).
+
+## Viewer
+
+Arrows and the passage counter now live in the top bar, and per-passage match certainty is tucked into an **ⓘ hover** beside the rule title instead of a visible box.
+
+User:
+info hover text too small to read and out of style -- also put into lower right, not along top -- how access other pages? make a tiled viewer accessible from upper left, but have it land on a page initially -- also suggest most appropriate single word to publish at speakreading.com/{word}
+
+Claude:
+Now the viewer changes — tile picker upper-left, styled certainty badge lower-right:
+
+All three changes are live:
+
+- **Certainty badge** — now a pill in the **lower-right corner** of the screen (`ⓘ ကိုက်ညီမှု` / `ⓘ certainty`); hovering it opens a properly styled tooltip in the app's own panel style, 13.5px, theme-aware, with the grade in accent color — no more tiny native browser tooltip.
+- **Page access** — the header dropdown is replaced by a **⊞ button in the upper left** that opens a tiled picker: one card per page with a thumbnail (which inverts correctly in dark mode), the printed page number, and the volume title; the current page is outlined. Click a tile to jump, click outside or Esc to close. The app still **lands directly on a page** at load (your last-viewed page, page 72 on first visit) — the tiles are opt-in, never a landing screen. Both help screens document it.
+
+## The word: **`speakreading.com/kuthodaw`**
+
+**kuthodaw** is the right choice — it's the proper name of exactly this artifact (the Kuthodaw Pagoda, "the world's largest book"), a single word, globally unique, self-branding, and it leaves the door open for siblings like `/nestorian` or `/vanmieu` as the same reader pattern reaches other corpora. Nothing else identifies the content as precisely: `/vinaya` describes only the current three pages (the full 729 slabs are the whole Tipiṭaka), `/tipitaka` is generic and contested, `/stone` or `/slabs` are vague.
+
+If you'd prefer a common-noun word instead of a proper name, the best of that class would be **`/inscriptions`** — but between the two, `kuthodaw` is the one people will remember and search for.
+
+User:
+do kuthodaw and publish
+
+User:
+[Request interrupted by user for tool use]
+
+User:
+if burmese language on -- even put 'page' into burmese -- and fix overlapping image undenearh [Image #1]
+
+Claude:
+**Live: https://speakreading.com/kuthodaw** ✓
+
+Verified end-to-end: `/kuthodaw` 301s to `/kuthodaw/`, the page serves (200, Burmese `<html lang="my">`), and the data files and full-res page images all load.
+
+What was done this round:
+
+**Fixes from your screenshot**
+- The tile picker and help overlays are now `position: fixed` over the whole viewport — previously they were absolutely positioned inside the scrollable image stage, which is why the inscription was showing through beneath the tiles.
+- Burmese mode is now fully Burmese-numeral: tiles say `စာမျက်နှာ ၇၂/၈၈/၁၁၀`, the counter reads `စာပိုဒ် ၂၅၃ / ၂၆၇`, and the header/tile volume labels drop the Latin Pāli titles in Burmese mode (`ပါစိတ္တိယပါဠိ — စာမျက်နှာ ၇၂` etc.).
+
+**Publication**
+- Found the speakreading.com infrastructure (`~/code/speakreading-translation-live` → static nginx on the Bitnami box at 54.255.236.47).
+- Deployed all 28MB (viewer, three data files, three full-res pages, thumbnails) to `htdocs/public/kuthodaw/`, matching the site's existing pattern for `/iran` and `/worldlibrary`.
+- Added the `/kuthodaw` location block to `/etc/nginx/sites-enabled/speakreading.conf` (redirect + `try_files` with SPA fallback), `nginx -t` clean, reloaded. Config backup saved at `/home/bitnami/speakreading.conf.bak-kuthodaw` (moved out of `sites-enabled` since the wildcard include was picking it up).
+
+Future page additions are now just: run the pipeline on a new scan, drop `data-NNNN.js` + `page-NNNN.jpg` + `thumb-NNNN.jpg` into the folder, add the page id to `PAGE_IDS`/`VOLL` in `index.html`, and rsync — no server config changes needed.
+
+User:
+here is a photo of one -- make default color scheme look like this : [Image #2] -- in addition to dark/light mode
+
+Claude:
+Deployed and live at **speakreading.com/kuthodaw** — I've opened it in your browser.
+
+The default theme is now **"stele"**, drawn from your photo of the shrine:
+
+- **Background** — warm whitewash plaster (`#eae2d0`), panel a deeper sun-warmed plaster (`#ded2b8`)
+- **Accent** — the **oxide-red of the slab's painted frame** (`#993a28`), used for rule titles, active buttons, and Roman Pāli
+- **Ink** — charcoal stone-ink (`#33302a`), secondary accent a weathered bronze-khaki (`#6b5a38`)
+- **Highlight** — burnt red-orange (`#d85a22`) tinting the inked strokes, echoing the frame rather than the previous amber
+
+The theme button now **cycles three schemes**: ◐ stele (default) → ☾ dark (inverted lithograph) → ☀ light (the previous cream palette), remembered across visits — an existing dark-mode preference migrates automatically. Help screens updated in both languages.
+
+User:
+how about a more blue highlight
+
+Claude:
+Done and live. The stele theme's highlight is now a clear ink-blue (`#2f6fbf`) for the active passage — like blue ink over the stone script — with a soft slate-blue (`#a8bdd4`) for hover. It also reads nicely against the oxide-red accent since they're complementary. Dark and light themes keep their amber highlights; refresh the page to see it (hard refresh if the old CSS is cached).
+
+User:
+create a sampler set for determining a range of differnt highlight colors
+
+Claude:
+Live at **speakreading.com/kuthodaw/sampler.html** — opened in your browser.
+
+It shows **20 candidate highlight colors**, each rendered as the *actual* blend (`mix-blend-mode: lighten`) over a text-dense strip of the real page-72 scan, so you're judging exactly what the reader will show — two bands per card: the solid **active** highlight and a fainter **hover** tint. The range covers blues (current ink blue, deep cobalt, cerulean, ultramarine), teals/greens, indigo/violet/magenta, crimson/oxide red/burnt orange, amber/gold/olive, and muted slate/stone/plum.
+
+**Click any card to apply it** — the choice is saved and the main reader picks it up on next load (the reader now honors a `kuthodaw-hl` override for the active-highlight color). The bottom bar shows your selection, has a **reset** to return to the theme default, and links straight into the reader to see it in context.
+
+User:
+start view with the entire stella in view when load on desktop -- use crimson -- also optimize a cell phone viewing version
+
+Claude:
+All three changes are live at speakreading.com/kuthodaw:
+
+- **Full stele in view on load** — initial zoom now fits the entire page (width *and* height) into the viewport, horizontally centered, on every page load and page switch. The "fit" button still does fit-width for reading; ⌘-scroll/+/− zoom in from there.
+- **Crimson highlight** — the stele theme's default active highlight is now crimson `#c2185b` (with a muted rose hover tint). The sampler labels it "current default", and any personal choice made in the sampler still overrides it.
+- **Phone optimization** — below 760px the layout stacks: image pane on top (~55%), passage panel below full-width; single-column content even in wide mode; larger touch targets; compressed header (volume subtitle hidden); resized tiles, help sheet, and certainty badge for small screens. Touch interaction: native scroll pans the image, **two-finger pinch zooms** anchored at the pinch point, and tapping a passage pins it (tap again to release) since there's no hover on touch.
+- **Burmese default confirmed** — first-time visitors get the fully Burmese interface; English only ever appears after someone taps EN, and that preference is per-device.
+
+Inline script syntax-checked (`node --check` clean) before deploy.
+
+User:
+horizontally center stele image at full screen view, and then if click on a passage, slowly, smoothly zoom to fit
+
+Claude:
+Everything verified **live on production** with a real headless browser: tile click switches the image (0071→0087), arrow-rollover at page bottom auto-advances to the next page and loads its image (0087→0109, landing on passage 1), zero console errors. Summary of this round:
+
+1. **Arrow rollover** — pressing → on the last passage loads the next page and continues at its first passage; ← on the first passage goes to the previous page's last passage. Ends of the set just stop.
+2. **No theme flash** — a tiny inline script in `<head>` applies the stored theme class (and your sampler highlight override) *before first paint*, so dark-mode users no longer see a light flash; first-time visitors get stele with no precursor state.
+3. **The tile "image doesn't change" issue** — the logic was actually correct (Playwright confirmed on both local and prod); the real-world culprits were a **stale cached index.html** and the ~10MB page image loading with zero feedback. Fixed both: nginx now serves `/kuthodaw/index.html` with `Cache-Control: no-cache` (so every visit revalidates the app shell while images stay cached), and page switches now dim the old page to 35% until the new scan finishes loading, so there's visible progress instead of an apparent freeze.
+
+Also carried through from earlier in this turn: full-screen stele is horizontally centered, and clicking a passage does a slow smooth zoom-to-fit (850ms eased), with crimson as the default highlight.
+
+User:
+if a new image is selected, remove the other one from view so it is clear the other is loading -- also load incrementally so it shows it filling in top to bottom like the initial page load
+
+User:
+[Request interrupted by user]
+
+User:
+remove 'certaintty' from i hover item on bottom roght
+
+Claude:
+Deployed and verified live (tile switching, page rollover, no console errors). This deploy includes:
+
+- **ⓘ badge only** — the lower-right hover no longer shows the word "certainty"/"ကိုက်ညီမှု", just the ⓘ; the full explanation still appears in the styled tooltip on hover.
+- **Clear page-switch loading** (from before the interrupt): selecting a new page now **removes the old image instantly** and shows a faint ruled-lines placeholder in the page's shape, and the new scan **streams in top-to-bottom** (baseline JPEG progressive paint, like the initial load) — no more ambiguity about whether anything is happening.
+
+User:
+when i scrolled right to next page it flashed white before loading next image -- stop it from doing that on dark mode or otherwise
+
+Claude:
+Wait — dropping the filter would make the *streaming image itself* flash white in dark mode. Better: keep the invert filter and pre-invert the placeholder colors instead:
+
+Fixed and verified. The white flash came from the loading placeholder: its theme-colored stripes sat *behind* the dark-mode invert filter, which flipped them to near-white. The placeholder colors in dark mode are now pre-inverted (light values that the filter renders dark), while the streaming scan itself stays correctly inverted as it paints in.
+
+Measured on production with a headless browser: mid-load screen brightness during a dark-mode page rollover is now **50/255** (uniform dark, max 51) — no white frame at any point. Stele and light themes keep their warm plaster-toned placeholder, which was already flash-free.
+
+User:
+top items are cluttered on cell view, make them fit [Image #3] -- also remove make pin notification only appear on the bottom and more succinct -- infact, just drop the pin notification entirely
+
+User:
+[Request interrupted by user]
+
+User:
+default view should be dark mode
+
+User:
+or stele mode
+
+User:
+[Request interrupted by user]
+
+User:
+stele mode should be darker by default
+
+User:
+[Request interrupted by user]
+
+User:
+ie back of stone part darker
+
+Claude:
+All three verified live on a 390px mobile viewport:
+
+- **Mobile header fits in one row** — 46px tall, zero horizontal overflow. On phones the title and the whole zoom cluster (−/%/+/fit) are hidden (pinch handles zoom), buttons tightened, and the passage counter compacts to `၄/၂၆၇` (or `4/267` in EN). What remains: ⊞ ← → counter, language, theme, wide, ?.
+- **Pin notification is gone entirely** — element, styles, and logic removed; clicking still pins/unpins silently.
+- **Stele mode is darker where it counts** — the backdrop *behind the stone* is now a dark stone-brown (`#3e3831`), so the pale lithograph floats on a dark ground like the slab in its shrine, while the header/panel keep the whitewash plaster. (Light mode keeps its pale stage; dark mode keeps near-black.)
+
+No JS errors on prod, and the loading placeholder still renders correctly against the new dark stage.
+
+User:
+upon page load selected a random passage -- not the message of instructions -- also default load should be to burmese -- image itself should have same background in stele mode [Image #4]
+
+Claude:
+All three fixed and verified on production:
+
+- **No random passage on load** — hover is now locked when a page loads, so a cursor parked over the image can't activate anything; the instruction hint stays until the mouse makes a deliberate move (>45px), then hover engages. Verified: after reload with the cursor on the image, `active = -1` and the instructions are showing.
+- **Always lands in Burmese** — the language no longer persists; every load starts in Burmese, and tapping EN lasts only for that session. Verified: even with a stored `en` preference from before, the page loads with `lang: my`.
+- **Stele-toned scan** — in stele mode the lithograph's white paper is now tinted with a warm sepia filter (`sepia(.28) saturate(.72) brightness(.97)`), so the page reads as aged plaster-cream matching the theme against the dark stone backdrop, instead of stark white. Dark mode keeps its inversion; light mode keeps the untouched scan.
+
+User:
+image bck still white [Image #5]
+
+Claude:
+Fixed properly this time. The weak sepia filter is gone — instead the scan is now **multiply-blended onto the theme ground**, which makes the paper *mathematically* the theme color: white × `#eae2d0` = `#eae2d0`, while the ink stays dark and fully legible.
+
+Verified on production with a pixel probe: the paper inside the image now renders **(233, 226, 208)** against the theme's (234, 226, 208) — an exact match, no white anywhere. The stone-dark backdrop, highlights (blend modes still compose correctly on top), dark-mode inversion, and light mode are all unaffected.
+
+User:
+have background of panel where image is be identical to image bck
+
+Claude:
+Done — in stele mode the stage backdrop is now the same `#eae2d0` as the multiply-blended paper, so the scan sits seamlessly in the panel with no visible image edge; only the inked stele shape itself shows. Dark mode keeps its near-black surround, light mode its pale one.
+
+User:
+do same or light/dark moe
+
+Claude:
+All verified live:
+
+- **Light mode** now multiply-blends the scan too — paper renders (244, 241, 232) against a matching stage, seamless like stele.
+- **Dark mode** stage retuned to `#191a1a`, exactly matching the inverted paper: probe shows paper (25, 26, 26) = stage (25, 26, 26). All three themes now have the scan sitting invisibly flush in its panel.
+- **Random passage on initial load** — each load selects a random passage (probe landed on #128), its ink highlighted and its text/glossary/exegesis shown in the panel, while the view stays at full-stele fit (zoom 0.168 = exact fit) — no zoom until you actually click a passage, which still triggers the slow smooth zoom-to-fit.
+
+User:
+make esc return to full stele view
+
+Claude:
+Done and verified on production: **Esc now smoothly animates back to the full-stele view** (same eased 700ms animation, horizontally centered) — probe shows zoom returning from 0.30 to exactly the 0.168 fit value. Esc still also releases a pin and closes the help/tiles overlays, so it acts as a general "step back" key.
+
+User:
+make stele view darker
+
+Claude:
+Deployed. The stele view's ground is now a noticeably darker weathered tan (`#c4b696`, down from `#eae2d0`) — and because the scan multiply-blends onto that ground, the paper darkens to exactly the same tone, staying perfectly seamless with the surround while the ink keeps full contrast. The header and passage panel keep their lighter plaster; light and dark modes are untouched. If you'd like it darker still (or a step back), say the word and I'll tune the value.
+
+User:
+make dark mode the auto view on itial page load
+
+Claude:
+Deployed and verified: a fresh visitor now lands in **dark mode** (inverted stele on the matched `#191a1a` ground), in Burmese, with a random passage selected — confirmed with a clean browser profile (`theme: dark`, `lang: my`). The pre-paint head script defaults to dark too, so there's no light flash before first render. The ◐ button still cycles dark → light → stele, and an explicit choice is remembered on that device.
+
+User:
+use crimson highlight on dark mode too
+
+Claude:
+Both deployed:
+
+- **Crimson highlight in dark mode** — the active-passage tint is now crimson there too, brightened for the inverted ground (`#e0407c` active, deep muted rose for hover) so it reads clearly on white-on-dark strokes via the darken blend. (The exact `#c2185b` would look muddy against dark; this keeps the same crimson identity at dark-mode luminance.)
+- **De-browned dark panels** — the dark theme's header/side-panel/background are now neutral charcoal greys (`#131314` / `#1c1c1e`, grey borders and dimmed text) instead of the warm brown-tinted set; only the gold/green accents and the stele itself carry warmth.
+
+If the dark crimson should be closer to the exact stele crimson, or the panels still read warm on your display, I can tune further.
+
+User:
+change all highlights actually to gold color
+
+Claude:
+Deployed — all three themes now highlight in **gold**, tuned per ground:
+
+- **Stele**: deep gold `#bd8b0e` active, pale sand hover — fitting, since the Kuthodaw slabs' letters were originally filled with gold ink
+- **Light**: warm gold `#c79310`
+- **Dark**: brighter gold `#d9a91f` (reads as gilded strokes on the inverted stone), muted bronze hover
+
+One note: if you previously clicked a color in the sampler on some device, that personal override (stored in the browser) still wins there — open `/kuthodaw/sampler.html` and hit **reset** to see the new theme golds.
+
+User:
+make the passage glitter in gold
+
+Claude:
+Deployed — the active passage now **glitters**: a bright gilded band (`#ffe9a0`→`#fff6d8` at its core) continuously sweeps across the gold highlight on a ~2.8s loop, and because the highlight blends onto the ink strokes only, it reads as light glinting off gold-leafed lettering — the letters themselves shimmer, not a box. Works in all three themes (on the inverted dark stone it looks like candlelight catching gilt). Refresh and click or arrow to any passage to see it sweep.
+
+User:
+attempt other effects, thats not glittery enough
+
+Claude:
+Deployed a much stronger, three-layer glitter on the active passage:
+
+1. **Faster, hotter glint** — the sweeping band is now near-white-gold at its core (`#fff9e0`), broader, and passes every 1.6s instead of 2.8s.
+2. **Brightness pulse** — the whole highlight breathes (`brightness 1 → 1.35` with a saturation bump) on a 2.1s cycle, so the gold visibly flares.
+3. **Twinkling sparkles** — a sparkle field of three interleaved dot patterns (white, cream, gold at different grid pitches) jumps position in discrete steps twice a second with fluctuating opacity — reads as individual glints popping on and off across the letters, like real glitter catching light.
+
+Everything still rides the ink-only blend, so the sparkle lives in the strokes, not in a box. Refresh and select a passage — if it's still not glittery enough I can go further (per-glyph shimmer waves, gold particle drift), or dial any layer back if it's now too much.
+
+User:
+forget about it -- just return it to golden color
+
+Claude:
+Done — all the animation is stripped out. The active passage is back to a plain, steady gold tint on the ink (per-theme: `#bd8b0e` stele, `#c79310` light, `#d9a91f` dark), exactly as it was before the glitter experiments.
+
+User:
+the hovers in stele mode are illegible over the stone
+
+Claude:
+Fixed. The problem: after darkening the stele ground, the hover tint (`#cdbd92`) ended up *lighter than the paper itself* — so the lighten blend washed out both strokes and paper into nearly the same tone. The hover is now a deeper antique gold (`#96751a`), darker than the paper but clearly warmer/lighter than the ink — the paper stays untouched and hovered text reads as legible dark-gold lettering, distinct from the brighter gold of the active passage.
+
+User:
+Conversation exported to: [project root]/prototype-hires/huthodaw.txt
+
+Claude:
+No response requested.
+
+User:
+which text was used to correlate with the stone
+
+Claude:
+The correlate text is the **Chaṭṭha Saṅgāyana (Sixth Council) edition — the CSCD corpus published by the Vipassana Research Institute**, in Myanmar script, downloaded from the VRI's GitHub mirror (`github.com/VipassanaTech/tipitaka-xml`):
+
+- **Page 72 and page 88** → `mymr/vin02m1.mul.xml` — *Pācittiyapāḷi* (which contains both the bhikkhu Pācittiya/Pāṭidesanīya sections on page 72 and the Bhikkhunīvibhaṅga on page 88)
+- **Page 110** → `mymr/vin02m2.mul.xml` — *Mahāvaggapāḷi* (Uposathakkhandhaka)
+
+Preprocessing: variant-reading footnotes (`<note>…</note>`, the သီ./သျာ./က. manuscript sigla) were stripped, and the text flattened to Burmese-block characters only for the n-gram matching and anchor positioning.
+
+Two auxiliary layers ride on top of that spine:
+- The **Roman-script CSCD** (`romn/` versions of the same files) — same recension, same paragraph structure, used to pair each Myanmar sentence with its Roman Pāli.
+- **SuttaCentral's Mahāsaṅgīti-based segmented text with Bhikkhu Brahmali's English** (bilara API) — fuzzy-matched to the CSCD Roman sentences for the English lines.
+
+The important caveat, recorded in `correlation/FLOWS.md` and surfaced in the app's help: the CSCD is a **correlate, not a transcription of the stone**. The Kuthodaw recension demonstrably diverges in places — the stone writes out some ။ပေ။ (peyyāla) ellipses in full where CSCD abbreviates (page 72, lines 17–45), and conversely abbreviates some permutation series that CSCD spells out (page 72, line 73 — witness-read and documented in `correlation/witness-readings.json`). That's exactly why every anchor was verified by direct visual reading of the stone and each passage carries a match-certainty grade.
+
+User:
+Conversation exported to: [workspace]/blocks.txt
